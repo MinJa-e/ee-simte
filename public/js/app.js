@@ -115,6 +115,21 @@
     btns.appendChild(share);
     root.appendChild(btns);
 
+    // 쿠팡 파트너스 검색 위젯 (계정 연동 링크 + 대가성 문구)
+    var cp = el("div", "coupang-box");
+    cp.appendChild(el("p", "coupang-title", "🛒 오늘 결과에 어울리는 물건, 쿠팡에서 골라보기"));
+    var cfr = document.createElement("iframe");
+    cfr.src = "https://coupa.ng/crviyjG";
+    cfr.width = "100%";
+    cfr.height = "75";
+    cfr.frameBorder = "0";
+    cfr.scrolling = "no";
+    cfr.setAttribute("referrerpolicy", "unsafe-url");
+    cfr.loading = "lazy";
+    cp.appendChild(cfr);
+    cp.appendChild(el("p", "ad-disclosure", "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."));
+    root.appendChild(cp);
+
     // 애드센스 배너 자리 (승인 후 코드 삽입)
     var ad = el("div", "ad-slot");
     ad.id = "ad-result-bottom";

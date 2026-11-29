@@ -128,3 +128,12 @@ footer.site-footer a { color: var(--muted); margin: 0 8px; }
 @media (min-width: 480px) {
   .question { font-size: 21px; }
 }
+
+/* 쿠팡 파트너스 배너 */
+.coupang-box {
+  background: var(--card); border-radius: var(--radius); padding: 16px; margin-top: 20px;
+  box-shadow: 0 4px 14px rgba(108,92,231,0.08);
+}
+.coupang-title { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+.coupang-box iframe { border-radius: 10px; display: block; }
+.ad-disclosure { font-size: 11px; color: var(--muted); margin-top: 8px; }
