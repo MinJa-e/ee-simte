@@ -115,6 +115,33 @@
     btns.appendChild(share);
     root.appendChild(btns);
 
+    // (1) 골드박스 커스텀 배너 — 넓은 범위 랜딩(오늘의 특가)
+    var gb = el("a", "cp-banner");
+    gb.href = "https://link.coupang.com/a/i4UNHQXC1c";
+    gb.target = "_blank";
+    gb.rel = "noopener sponsored";
+    gb.appendChild(el("span", "cp-banner-title", "🎉 오늘의 골드박스 특가 보고 가기"));
+    gb.appendChild(el("span", "cp-banner-sub", "매일 바뀌는 한정 특가, 지금 뭘 살 수 있을까?"));
+    root.appendChild(gb);
+    root.appendChild(el("p", "ad-disclosure", "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."));
+
+    // (2) 다이나믹 배너 (식품 카테고리 베스트 캐러셀, 코드: 1060787)
+    var dyn = el("div", "cp-dynamic");
+    dyn.appendChild(el("p", "coupang-title", "🛒 요즘 많이 사는 식품 베스트"));
+    var dg = document.createElement("div");
+    dg.className = "cp-coupang-g";
+    dyn.appendChild(dg);
+    root.appendChild(dyn);
+    var dIfr = document.createElement("iframe");
+    dIfr.src = "https://ads-partners.coupang.com/widgets.html?id=1060787&template=carousel&trackingCode=AF2139208&width=680&height=140";
+    dIfr.width = "100%";
+    dIfr.height = "150";
+    dIfr.frameBorder = "0";
+    dIfr.scrolling = "no";
+    dIfr.loading = "lazy";
+    dIfr.style.borderRadius = "10px";
+    dg.appendChild(dIfr);
+
     // 쿠팡 파트너스 검색 위젯 (계정 연동 링크 + 대가성 문구)
     var cp = el("div", "coupang-box");
     cp.appendChild(el("p", "coupang-title", "🛒 오늘 결과에 어울리는 물건, 쿠팡에서 골라보기"));

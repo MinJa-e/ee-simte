@@ -137,3 +137,20 @@ footer.site-footer a { color: var(--muted); margin: 0 8px; }
 .coupang-title { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
 .coupang-box iframe { border-radius: 10px; display: block; }
 .ad-disclosure { font-size: 11px; color: var(--muted); margin-top: 8px; }
+
+/* 골드박스 커스텀 배너 */
+.cp-banner {
+  display: block; background: linear-gradient(135deg, #ffb800, #ff8a00); color: #3a2b00;
+  border-radius: var(--radius); padding: 18px 16px; margin-top: 20px; text-decoration: none;
+  box-shadow: 0 6px 16px rgba(255, 138, 0, 0.25);
+}
+.cp-banner-title { display: block; font-size: 17px; font-weight: 800; }
+.cp-banner-sub { display: block; font-size: 13px; margin-top: 4px; opacity: 0.85; }
+.cp-banner:active { opacity: 0.85; }
+
+/* 다이나믹 배너 영역 */
+.cp-dynamic {
+  background: var(--card); border-radius: var(--radius); padding: 16px; margin-top: 20px;
+  box-shadow: 0 4px 14px rgba(108,92,231,0.08);
+}
+.cp-coupang-g { margin-top: 8px; min-height: 150px; }
