@@ -119,7 +119,7 @@
     var cp = el("div", "coupang-box");
     cp.appendChild(el("p", "coupang-title", "🛒 오늘 결과에 어울리는 물건, 쿠팡에서 골라보기"));
     var cfr = document.createElement("iframe");
-    cfr.src = "https://coupa.ng/crviyjG";
+    cfr.src = "https://coupa.ng/crvjyG";
     cfr.width = "100%";
     cfr.height = "75";
     cfr.frameBorder = "0";
