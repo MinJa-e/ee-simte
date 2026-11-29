@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers 정적 자산(Static Assets) 배포 설정
+  // 배포: npx wrangler deploy
+  "name": "ee-simte",
+  "compatibility_date": "2026-11-28",
+  "assets": {
+    "directory": "./public"
+  }
+}

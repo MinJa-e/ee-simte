@@ -1,0 +1,130 @@
+/* 이이심테 (ee-simte) — 모바일 퍼스트 스타일 */
+:root {
+  --brand: #6c5ce7;
+  --brand-dark: #5344c9;
+  --bg: #f6f5fb;
+  --text: #2b2d42;
+  --muted: #7a7d94;
+  --card: #ffffff;
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap { max-width: 560px; margin: 0 auto; padding: 20px 18px 60px; }
+
+header.site-header { text-align: center; padding: 34px 0 10px; }
+.logo { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; color: var(--brand); }
+.logo small { font-size: 13px; color: var(--muted); font-weight: 500; display: block; margin-top: 4px; }
+
+.hero { text-align: center; padding: 18px 0 26px; }
+.hero h1 { font-size: 21px; font-weight: 700; }
+.hero p { color: var(--muted); font-size: 14px; margin-top: 6px; }
+
+.section-label { font-size: 13px; font-weight: 700; color: var(--muted); margin: 22px 0 10px; }
+
+.test-grid { display: flex; flex-direction: column; gap: 14px; }
+
+.test-card {
+  background: var(--card); border-radius: var(--radius); padding: 20px;
+  box-shadow: 0 4px 14px rgba(108, 92, 231, 0.08);
+  display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.test-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(108, 92, 231, 0.14); }
+.test-card .t-emoji { font-size: 40px; }
+.test-card .t-title { font-weight: 700; font-size: 16px; }
+.test-card .t-sub { font-size: 13px; color: var(--muted); }
+.badge-new {
+  display: inline-block; background: #ffe9a8; color: #8a6d00; font-size: 11px;
+  font-weight: 700; border-radius: 20px; padding: 2px 8px; margin-left: 6px;
+}
+.test-card.coming { opacity: 0.55; cursor: default; }
+.test-card.coming .t-title::after {
+  content: "준비 중"; font-size: 11px; color: var(--muted); margin-left: 8px; font-weight: 500;
+}
+
+.btn {
+  display: block; width: 100%; border: none; border-radius: 14px; cursor: pointer;
+  font-size: 16px; font-weight: 700; padding: 15px; margin-top: 14px;
+  font-family: inherit; transition: opacity 0.15s ease;
+}
+.btn:active { opacity: 0.8; }
+.btn-primary { background: var(--brand); color: #fff; }
+.btn-secondary { background: #eceafc; color: var(--brand-dark); }
+.btn-ghost { background: transparent; color: var(--muted); font-weight: 600; }
+
+.progress-wrap { height: 8px; background: #e7e5f4; border-radius: 10px; overflow: hidden; margin-bottom: 18px; }
+.progress-bar {
+  height: 100%; background: linear-gradient(90deg, var(--brand), #a29bfe);
+  border-radius: 10px; transition: width 0.25s ease;
+}
+.q-count { text-align: center; color: var(--muted); font-size: 13px; font-weight: 600; }
+.question { text-align: center; font-size: 19px; font-weight: 700; margin: 16px 0 22px; }
+
+.options { display: flex; flex-direction: column; gap: 11px; }
+.opt {
+  background: var(--card); border: 2px solid #eceafc; border-radius: 14px; cursor: pointer;
+  padding: 15px 16px; text-align: left; font-size: 15px; font-family: inherit; color: var(--text);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.opt:hover { border-color: var(--brand); background: #f6f5ff; }
+
+.intro-box { text-align: center; background: var(--card); border-radius: var(--radius); padding: 30px 22px; box-shadow: 0 4px 14px rgba(108,92,231,0.08); }
+.test-emoji { font-size: 56px; }
+.intro-text { color: var(--muted); font-size: 14px; margin: 14px 0 6px; text-align: left; }
+
+.result-card {
+  background: var(--card); border-radius: var(--radius); padding: 28px 22px; text-align: center;
+  box-shadow: 0 4px 14px rgba(108,92,231,0.08);
+}
+.result-label { color: var(--muted); font-size: 13px; font-weight: 700; }
+.result-emoji { font-size: 64px; margin: 8px 0; }
+.result-name { font-size: 26px; font-weight: 800; color: var(--brand-dark); }
+.result-tagline { color: var(--muted); font-size: 15px; margin-top: 4px; }
+.keywords { margin: 14px 0; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.kw {
+  background: #f0eefc; color: var(--brand-dark); font-size: 12px; font-weight: 700;
+  border-radius: 20px; padding: 4px 10px;
+}
+.result-desc {
+  text-align: left; font-size: 14px; color: #4a4d63; background: #f8f7fd;
+  border-radius: 12px; padding: 16px; margin-top: 14px;
+}
+.best-match { text-align: left; background: #fff7f2; border-radius: 12px; padding: 14px 16px; margin-top: 12px; }
+.match-label { font-size: 12px; font-weight: 700; color: #c96f4a; }
+.match-text { font-size: 13px; color: #5c5560; margin-top: 4px; }
+
+.canvas-wrap { margin-top: 20px; }
+#share-canvas { width: 100%; border-radius: var(--radius); box-shadow: 0 6px 18px rgba(0,0,0,0.12); }
+.btn-group { display: flex; flex-direction: column; gap: 2px; }
+
+.error { color: #d63031; text-align: center; padding: 40px 0; }
+
+.ad-slot {
+  min-height: 100px; margin-top: 20px; border: 2px dashed #d9d6ee; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  color: #b3b0c9; font-size: 12px;
+}
+.ad-slot::after { content: "광고 영역 (AdSense 승인 후 삽입)"; }
+
+footer.site-footer { text-align: center; color: var(--muted); font-size: 12px; padding: 30px 0 10px; }
+footer.site-footer a { color: var(--muted); margin: 0 8px; }
+
+.policy h1 { font-size: 22px; margin: 10px 0 20px; }
+.policy h2 { font-size: 16px; margin: 22px 0 8px; }
+.policy p, .policy li { font-size: 14px; color: #4a4d63; }
+.policy ul { padding-left: 18px; margin: 6px 0; }
+.policy .updated { color: var(--muted); font-size: 12px; margin-bottom: 16px; }
+
+@media (min-width: 480px) {
+  .question { font-size: 21px; }
+}
