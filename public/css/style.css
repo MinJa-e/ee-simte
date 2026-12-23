@@ -194,28 +194,28 @@ header.site-header {
 }
 .result-desc {
   font-size: 14px; color: #2c2c30; background: #fafaf8; border: 1px solid var(--border);
-  border-radius: var(--radius-sm); padding: 16px; margin-top: 16px; line-height: 1.65;
+  border-radius: var(--radius-sm); padding: 15px 16px; margin-top: 16px; line-height: 1.62;
   word-break: keep-all;
 }
 .desc-list {
-  list-style: none; display: flex; flex-direction: column; gap: 10px;
+  display: flex; flex-direction: column; gap: 9px;
 }
 .desc-item {
-  display: flex; align-items: flex-start; gap: 8px;
+  display: flex; align-items: flex-start; gap: 7px;
 }
 .desc-bullet {
   color: var(--point); font-weight: 800; line-height: 1.55; flex-shrink: 0;
 }
 .desc-text { flex: 1; color: #2c2c30; }
 .desc-tip {
-  margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border-strong);
+  margin-top: 13px; padding-top: 11px; border-top: 1px dashed var(--border-strong);
 }
 .desc-tip-label {
-  display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--ink);
-  margin-bottom: 4px;
+  display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--point);
+  margin-bottom: 3px;
 }
 .desc-tip-text {
-  font-size: 13.5px; color: var(--ink-secondary); line-height: 1.6;
+  font-size: 13.5px; color: var(--ink-secondary); line-height: 1.58;
 }
 .best-match {
   background: var(--point-soft); border-radius: var(--radius-sm);

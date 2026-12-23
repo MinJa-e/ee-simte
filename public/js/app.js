@@ -27,26 +27,50 @@
     });
   }
 
+  function splitSentences(text) {
+    var out = [];
+    var cur = "";
+    var inSingle = false;
+    var inDouble = false;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      if (ch === "'" && !inDouble) inSingle = !inSingle;
+      if (ch === '"' && !inSingle) inDouble = !inDouble;
+      cur += ch;
+      if (!inSingle && !inDouble && (ch === "." || ch === "!" || ch === "?")) {
+        var next = text[i + 1];
+        if (!next || next === " " || next === "\n") {
+          if (cur.trim()) out.push(cur.trim());
+          cur = "";
+        }
+      }
+    }
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  }
+
   function buildReadableDesc(descText) {
     var wrap = el("div", "result-desc");
     var raw = String(descText || "").trim();
-    var sentences = raw.match(/[^.!?]+[.!?]+/g);
-    if (!sentences || sentences.length < 3) {
+    var sentences = splitSentences(raw);
+
+    if (sentences.length < 2) {
       wrap.appendChild(el("p", "desc-lead", esc(raw)));
       return wrap;
     }
 
-    sentences = sentences.map(function (s) { return s.trim(); }).filter(Boolean);
     var tip = sentences.pop();
+    // 핵심 2~3문장만 간결하게 노출 (모바일 가독성 최적화)
+    var mainPoints = sentences.slice(0, 3);
 
-    var ul = el("ul", "desc-list");
-    sentences.forEach(function (s) {
-      var li = el("li", "desc-item");
-      li.appendChild(el("span", "desc-bullet", "•"));
-      li.appendChild(el("span", "desc-text", esc(s)));
-      ul.appendChild(li);
+    var list = el("div", "desc-list");
+    mainPoints.forEach(function (s) {
+      var row = el("div", "desc-item");
+      row.appendChild(el("span", "desc-bullet", "·"));
+      row.appendChild(el("span", "desc-text", esc(s)));
+      list.appendChild(row);
     });
-    wrap.appendChild(ul);
+    wrap.appendChild(list);
 
     var tipBox = el("div", "desc-tip");
     tipBox.appendChild(el("span", "desc-tip-label", "✦ 한 줄 팁"));
