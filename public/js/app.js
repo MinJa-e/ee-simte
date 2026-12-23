@@ -27,8 +27,30 @@
     });
   }
 
+  function getSharedTypeKey() {
+    try {
+      var params = new URLSearchParams(location.search);
+      var key = params.get("r");
+      return (key && test.types[key]) ? key : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
   function renderIntro() {
     root.innerHTML = "";
+    var sharedKey = getSharedTypeKey();
+    if (sharedKey) {
+      var sr = test.types[sharedKey];
+      var banner = el("div", "friend-banner");
+      banner.appendChild(el("span", "friend-emoji", sr.emoji));
+      var fText = el("div", "");
+      fText.appendChild(el("p", "friend-title", "친구의 결과는 [" + esc(sr.name) + "]"));
+      fText.appendChild(el("p", "friend-sub", "나는 어떤 유형이 나올지 1분 만에 비교해 보세요."));
+      banner.appendChild(fText);
+      root.appendChild(banner);
+    }
+
     var box = el("div", "intro-box");
     box.appendChild(el("div", "test-emoji", test.emoji));
     box.appendChild(el("h1", "intro-title", esc(test.title)));
@@ -99,17 +121,18 @@
     root.appendChild(list);
   }
 
-  function calcResult() {
+  function calcResultKey() {
     var order = test.typeOrder;
     var best = order[0];
     order.forEach(function (k) {
       if ((state.scores[k] || 0) > (state.scores[best] || 0)) best = k;
     });
-    return test.types[best];
+    return best;
   }
 
   function renderResult() {
-    var r = calcResult();
+    var bestKey = calcResultKey();
+    var r = test.types[bestKey];
     root.innerHTML = "";
 
     var card = el("div", "result-card");
@@ -149,10 +172,29 @@
     save.addEventListener("click", function () { saveCard(cv, r); });
     var share = el("button", "btn btn-secondary", "친구에게 테스트 공유하기");
     share.type = "button";
-    share.addEventListener("click", function () { shareLink(share, r); });
+    share.addEventListener("click", function () { shareLink(share, r, bestKey); });
     btns.appendChild(save);
     btns.appendChild(share);
     root.appendChild(btns);
+
+    // 전체 유형 둘러보기 아코디언
+    var details = document.createElement("details");
+    details.className = "all-types-box";
+    var summary = el("summary", "all-types-summary", "이 테스트의 전체 유형 " + test.typeOrder.length + "가지 보기");
+    details.appendChild(summary);
+    var tList = el("div", "all-types-list");
+    test.typeOrder.forEach(function (k) {
+      var item = test.types[k];
+      var row = el("div", "type-mini" + (k === bestKey ? " is-mine" : ""));
+      row.appendChild(el("span", "type-mini-emoji", item.emoji));
+      var meta = el("div", "");
+      meta.appendChild(el("p", "type-mini-name", esc(item.name) + (k === bestKey ? '<span class="mine-tag">내 결과</span>' : "")));
+      meta.appendChild(el("p", "type-mini-tag", esc(item.tagline)));
+      row.appendChild(meta);
+      tList.appendChild(row);
+    });
+    details.appendChild(tList);
+    root.appendChild(details);
 
     // 다른 테스트 추천
     var otherIds = Object.keys(allTests).filter(function (id) { return id !== testId; });
@@ -326,11 +368,12 @@
     }
   }
 
-  function shareLink(btn, r) {
+  function shareLink(btn, r, bestKey) {
+    var shareUrl = location.origin + location.pathname + (bestKey ? ("?r=" + encodeURIComponent(bestKey)) : "");
     var payload = {
       title: "이이심테 — " + test.title,
       text: "나의 유형은 [" + r.name + "]! 너는 어떤 유형일까?",
-      url: location.href
+      url: shareUrl
     };
     if (navigator.share) {
       navigator.share(payload).catch(function () {});

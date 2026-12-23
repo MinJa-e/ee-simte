@@ -211,6 +211,47 @@ header.site-header {
 
 .more-tests { margin-top: 28px; }
 
+/* 친구 공유 결과 배너 */
+.friend-banner {
+  background: var(--point-soft); border: 1px solid #f7cfc5; border-radius: var(--radius);
+  padding: 13px 15px; margin-bottom: 12px; display: flex; align-items: center; gap: 12px;
+}
+.friend-emoji {
+  width: 40px; height: 40px; border-radius: 10px; background: #ffffff;
+  display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
+}
+.friend-title { font-size: 13.5px; font-weight: 700; color: var(--point); }
+.friend-sub { font-size: 12.5px; color: var(--ink-secondary); margin-top: 2px; }
+
+/* 전체 유형 아코디언 */
+.all-types-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  margin-top: 16px; overflow: hidden;
+}
+.all-types-summary {
+  padding: 14px 16px; font-size: 14px; font-weight: 700; color: var(--ink);
+  cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between;
+}
+.all-types-summary::-webkit-details-marker { display: none; }
+.all-types-summary::after { content: "+"; font-size: 17px; font-weight: 500; color: var(--ink-muted); }
+.all-types-box[open] .all-types-summary::after { content: "−"; }
+.all-types-list {
+  padding: 0 16px 14px; display: flex; flex-direction: column; gap: 8px;
+  border-top: 1px solid var(--border); padding-top: 12px;
+}
+.type-mini {
+  display: flex; align-items: center; gap: 11px; padding: 10px 12px;
+  border-radius: var(--radius-sm); background: var(--bg); border: 1px solid transparent;
+}
+.type-mini.is-mine { background: var(--point-soft); border-color: #f7cfc5; }
+.type-mini-emoji { font-size: 22px; flex-shrink: 0; }
+.type-mini-name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.type-mini-tag { font-size: 12px; color: var(--ink-secondary); margin-top: 1px; }
+.mine-tag {
+  display: inline-block; font-size: 10px; font-weight: 700; background: var(--point);
+  color: #ffffff; padding: 1px 6px; border-radius: 4px; margin-left: 6px; vertical-align: 1px;
+}
+
 .about-box {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
   padding: 20px; margin-top: 24px;
