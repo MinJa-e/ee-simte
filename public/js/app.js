@@ -441,6 +441,15 @@
     ad.id = "ad-result-bottom";
     root.appendChild(ad);
 
+    if (undone.length > 0) {
+      var nextPick = catalog[undone[Math.floor(Math.random() * undone.length)]];
+      if (nextPick) {
+        var nextBtn = el("a", "btn btn-primary btn-link", "안 해본 다음 테스트 바로 하기 →");
+        nextBtn.href = nextPick.file || (nextPick.id + ".html");
+        root.appendChild(nextBtn);
+      }
+    }
+
     var again = el("button", "btn btn-ghost", "이 테스트 다시 하기");
     again.type = "button";
     again.addEventListener("click", function () {
