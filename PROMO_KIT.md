@@ -21,6 +21,11 @@
 
 (바로 올려서 쓸 수 있는 정사각형 1080×1080 홍보 이미지 8종이 `promo_images/` 폴더에 준비되어 있습니다.)
 
+### 🖥️ 나의 책상·데스크테리어 유형 테스트
+> 선 하나 없는 칼각 미니멀형 vs 모니터암·기계식키보드 장비 덕후형 vs 무드등 감성 데스크형!
+> 내 책상 위가 말해주는 일·공부 성향 8문항 진단
+> 👉 https://minja-e.github.io/ee-simte/desk.html
+
 ### 🎙️ 나의 말투·대화 스타일 테스트
 > 결론부터 시원하게 말하는 팩트 직진형 vs 다정하게 들어 주는 공감 힐링형 vs 빵 터뜨리는 유머 티키타카형!
 > 상대가 느끼는 나의 진짜 말투 온도 8문항 진단
@@ -243,4 +248,16 @@
   4) 나의 돈 성향 테스트 (`https://minja-e.github.io/ee-simte/money.html`)
   5) 나의 OTT·영화 감상 유형 테스트 (`https://minja-e.github.io/ee-simte/movie.html`)
   테스트를 마치면 결과 카드 이미지로 저장할 수 있고, 친구에게 링크를 보내면 두 사람의 케미 비교 카드도 자동으로 나와서 단톡방에서 같이 해보기 딱 좋습니다!
-  전체 40종 보러가기 👉 `https://minja-e.github.io/ee-simte/`
+  전체 42종 보러가기 👉 `https://minja-e.github.io/ee-simte/`
+
+### [초안 2] 직장인·대학생 공감 100% 무료 성향 테스트 TOP 5 (재테크·부업·데스크테리어)
+- **추천 제목**: `직장인·대학생이 쉬는 시간에 하기 좋은 무료 심리테스트 TOP 5 (재테크·부업·직장 생존력)`
+- **추천 태그**: `#직장인심리테스트 #재테크테스트 #부업테스트 #데스크테리어 #성향테스트 #이이심테`
+- **본문 초안**:
+  점심시간이나 퇴근길에 1분 만에 해보기 좋은 직장·재테크 테마 무료 테스트 5가지를 모아봤습니다.
+  1) 나의 재테크·투자 성향 테스트 (`https://minja-e.github.io/ee-simte/invest.html`)
+  2) 나에게 맞는 부업·N잡 유형 테스트 (`https://minja-e.github.io/ee-simte/sidejob.html`)
+  3) 나의 책상·데스크테리어 유형 테스트 (`https://minja-e.github.io/ee-simte/desk.html`)
+  4) 직장 생존력 테스트 (`https://minja-e.github.io/ee-simte/work.html`)
+  5) 팀플·협업에서의 내 포지션 테스트 (`https://minja-e.github.io/ee-simte/teamplay.html`)
+  전부 8문항이라 1분이면 끝나고 결과 카드 이미지로 저장해서 팀원이나 친구들과 비교해 보기 딱 좋습니다!
