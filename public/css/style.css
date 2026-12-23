@@ -68,7 +68,22 @@ header.site-header {
   margin: 24px 0 10px; letter-spacing: -0.01em;
 }
 
-/* 카테고리 필터 */
+/* 카테고리 필터 & 검색 */
+.search-wrap { margin: 0 0 10px; }
+.search-input {
+  width: 100%; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 11px 14px; font-size: 13.5px;
+  font-family: inherit; color: var(--ink); outline: none; transition: border-color 0.15s ease;
+}
+.search-input::placeholder { color: var(--ink-muted); }
+.search-input:focus { border-color: var(--ink); }
+.empty-msg {
+  text-align: center; font-size: 13.5px; color: var(--ink-muted); padding: 28px 16px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  display: none;
+}
+.empty-msg.is-visible { display: block; }
+
 .filter-tabs {
   display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px;
 }
@@ -245,6 +260,24 @@ header.site-header {
   background: var(--point-soft); border-radius: var(--radius-sm);
   padding: 13px 15px; margin-top: 12px; word-break: keep-all;
 }
+.score-box {
+  margin-top: 14px; padding: 14px 16px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+}
+.score-title { font-size: 12px; font-weight: 700; color: var(--ink-muted); margin-bottom: 10px; }
+.score-row { margin-bottom: 9px; }
+.score-row:last-child { margin-bottom: 0; }
+.score-meta {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 12.5px; margin-bottom: 4px;
+}
+.score-name { font-weight: 600; color: var(--ink-secondary); }
+.score-pct { font-weight: 700; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.score-row.is-top .score-name { color: var(--ink); font-weight: 700; }
+.score-row.is-top .score-pct { color: var(--point); }
+.score-track { height: 6px; background: var(--surface-subtle); border-radius: 999px; overflow: hidden; }
+.score-fill { height: 100%; background: var(--border-strong); border-radius: 999px; }
+.score-row.is-top .score-fill { background: var(--ink); }
 .match-label { font-size: 12px; font-weight: 700; color: var(--point); }
 .match-text { font-size: 13.5px; color: var(--ink); margin-top: 3px; line-height: 1.55; }
 

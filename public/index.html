@@ -17,7 +17,7 @@
 <meta name="twitter:title" content="이이심테 — 1분 만에 끝내는 무료 심리테스트">
 <meta name="twitter:description" content="로그인 없이 1분 만에 알아보는 나의 성향. 결과 이미지 카드까지 무료 제공.">
 <meta name="twitter:image" content="https://minja-e.github.io/ee-simte/og-image.png">
-<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/style.css?v=9">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,8 +47,12 @@
   </section>
 
   <p class="section-label">테스트 목록</p>
+  <div class="search-wrap">
+    <input type="search" id="test-search" class="search-input" placeholder="테스트 검색 (예: 연애, 직장, 커피, 야식, 수면)" aria-label="테스트 검색">
+  </div>
   <div class="filter-tabs" role="tablist" aria-label="테스트 카테고리">
     <button type="button" class="filter-tab active" data-cat="all">전체 15</button>
+    <button type="button" class="filter-tab" data-cat="undone">안 해본 테스트</button>
     <button type="button" class="filter-tab" data-cat="life">성격·일상</button>
     <button type="button" class="filter-tab" data-cat="work">직장·돈</button>
     <button type="button" class="filter-tab" data-cat="love">연애·관계</button>
@@ -176,6 +180,7 @@
       <span class="t-arrow">→</span>
     </a>
   </div>
+  <p class="empty-msg" id="empty-msg">조건에 맞는 테스트가 없어요.</p>
 
   <a class="cp-banner" href="https://link.coupang.com/a/i4UNHQXC1c" target="_blank" rel="noopener sponsored">
     <div>
@@ -219,20 +224,13 @@
 (function () {
   var tabs = document.querySelectorAll(".filter-tab");
   var cards = Array.prototype.slice.call(document.querySelectorAll("#home-test-grid .test-card"));
-  tabs.forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      var cat = tab.getAttribute("data-cat");
-      tabs.forEach(function (t) { t.classList.toggle("active", t === tab); });
-      cards.forEach(function (c) {
-        var show = (cat === "all") || (c.getAttribute("data-cat") === cat);
-        c.classList.toggle("is-hidden", !show);
-      });
-    });
-  });
+  var searchInput = document.getElementById("test-search");
+  var emptyMsg = document.getElementById("empty-msg");
+  var activeCat = "all";
 
-  // 완료한 테스트 배지 표시 + 미참여 우선 랜덤 시작
   var done = [];
   try { done = JSON.parse(localStorage.getItem("eesimte_done") || "[]"); } catch (e) {}
+
   var doneCount = 0;
   cards.forEach(function (c) {
     var id = c.getAttribute("data-id");
@@ -253,6 +251,36 @@
     if (rSub) {
       rSub.textContent = "지금까지 " + doneCount + " / " + cards.length + "개 완료 · 안 해본 테스트 바로 열기";
     }
+  }
+
+  function applyFilter() {
+    var q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+    var visibleCount = 0;
+    cards.forEach(function (c) {
+      var id = c.getAttribute("data-id");
+      var cat = c.getAttribute("data-cat");
+      var text = c.textContent.toLowerCase();
+      var matchCat = (activeCat === "all") ||
+        (activeCat === "undone" && done.indexOf(id) === -1) ||
+        (cat === activeCat);
+      var matchQuery = !q || text.indexOf(q) !== -1;
+      var show = matchCat && matchQuery;
+      c.classList.toggle("is-hidden", !show);
+      if (show) visibleCount += 1;
+    });
+    if (emptyMsg) emptyMsg.classList.toggle("is-visible", visibleCount === 0);
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      activeCat = tab.getAttribute("data-cat");
+      tabs.forEach(function (t) { t.classList.toggle("active", t === tab); });
+      applyFilter();
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener("input", applyFilter);
   }
 
   var randBtn = document.getElementById("random-test-btn");

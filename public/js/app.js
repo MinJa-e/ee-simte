@@ -193,6 +193,32 @@
     } catch (e) {}
   }
 
+  function buildScoreBars(bestKey) {
+    var box = el("div", "score-box");
+    box.appendChild(el("p", "score-title", "나의 성향 비율"));
+    var total = test.questions.length || 8;
+    var sorted = test.typeOrder.slice().sort(function (a, b) {
+      return (state.scores[b] || 0) - (state.scores[a] || 0);
+    });
+    sorted.forEach(function (k) {
+      var tp = test.types[k];
+      var cnt = state.scores[k] || 0;
+      var pct = Math.round((cnt / total) * 100);
+      var row = el("div", "score-row" + (k === bestKey ? " is-top" : ""));
+      var meta = el("div", "score-meta");
+      meta.appendChild(el("span", "score-name", esc(tp.name)));
+      meta.appendChild(el("span", "score-pct", pct + "%"));
+      row.appendChild(meta);
+      var track = el("div", "score-track");
+      var fill = el("div", "score-fill");
+      fill.style.width = Math.max(pct, 2) + "%";
+      track.appendChild(fill);
+      row.appendChild(track);
+      box.appendChild(row);
+    });
+    return box;
+  }
+
   function renderResult() {
     var bestKey = calcResultKey();
     var r = test.types[bestKey];
@@ -214,6 +240,7 @@
     card.appendChild(kws);
 
     card.appendChild(buildReadableDesc(r.desc));
+    card.appendChild(buildScoreBars(bestKey));
 
     var match = el("div", "best-match");
     match.appendChild(el("p", "match-label", "잘 맞는 조합"));
