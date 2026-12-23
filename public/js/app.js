@@ -4,6 +4,7 @@
 
   var testId = window.__TEST_ID__;
   var allTests = window.EESIMTE_TESTS || {};
+  var catalog = window.EESIMTE_CATALOG || allTests;
   var test = allTests[testId];
   var root = document.getElementById("test-root");
 
@@ -361,7 +362,7 @@
     // 다른 테스트 스마트 추천 (미참여 테스트 우선 최대 3개)
     var doneList = [];
     try { doneList = JSON.parse(localStorage.getItem("eesimte_done") || "[]"); } catch (e) {}
-    var otherIds = Object.keys(allTests).filter(function (id) { return id !== testId; });
+    var otherIds = Object.keys(catalog).filter(function (id) { return id !== testId; });
     var undone = otherIds.filter(function (id) { return doneList.indexOf(id) === -1; });
     var doneOthers = otherIds.filter(function (id) { return doneList.indexOf(id) !== -1; });
     var picks = undone.concat(doneOthers).slice(0, 3);
@@ -371,7 +372,7 @@
       more.appendChild(el("p", "section-label", "다음에 해볼 추천 테스트"));
       var grid = el("div", "test-grid");
       picks.forEach(function (id) {
-        var t = allTests[id];
+        var t = catalog[id];
         var a = el("a", "test-card");
         a.href = t.file || (id + ".html");
         a.appendChild(el("div", "t-emoji", t.emoji));
@@ -383,7 +384,7 @@
         grid.appendChild(a);
       });
       more.appendChild(grid);
-      var allLink = el("a", "btn btn-secondary btn-link", "전체 " + Object.keys(allTests).length + "개 테스트 모두 보기");
+      var allLink = el("a", "btn btn-secondary btn-link", "전체 " + Object.keys(catalog).length + "개 테스트 모두 보기");
       allLink.href = "index.html";
       more.appendChild(allLink);
       root.appendChild(more);
