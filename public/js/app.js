@@ -34,8 +34,9 @@
     box.appendChild(el("h1", "intro-title", esc(test.title)));
     box.appendChild(el("p", "intro-sub", esc(test.subtitle)));
     box.appendChild(el("p", "intro-text", esc(test.intro)));
-    box.appendChild(el("p", "intro-meta", "⏱️ 소요 시간 약 1분 · 질문 " + test.questions.length + "개 · 무료 결과 카드"));
+    box.appendChild(el("p", "intro-meta", "약 1분 소요 · 질문 " + test.questions.length + "개 · 결과 카드 무료 저장"));
     var btn = el("button", "btn btn-primary", "테스트 시작하기");
+    btn.type = "button";
     btn.addEventListener("click", function () {
       state = { idx: 0, scores: {}, history: [] };
       renderQuestion();
@@ -58,7 +59,7 @@
 
     var topRow = el("div", "q-top-row");
     if (state.idx > 0) {
-      var backBtn = el("button", "btn-back", "← 이전 질문");
+      var backBtn = el("button", "btn-back", "← 이전");
       backBtn.type = "button";
       backBtn.addEventListener("click", function () {
         var prevType = state.history.pop();
@@ -112,10 +113,14 @@
     root.innerHTML = "";
 
     var card = el("div", "result-card");
-    card.appendChild(el("p", "result-label", esc(test.title) + " 결과"));
-    card.appendChild(el("div", "result-emoji", r.emoji));
-    card.appendChild(el("h2", "result-name", esc(r.name)));
-    card.appendChild(el("p", "result-tagline", esc(r.tagline)));
+    var head = el("div", "result-head");
+    head.appendChild(el("div", "result-emoji", r.emoji));
+    var headText = el("div", "");
+    headText.appendChild(el("p", "result-label", esc(test.title) + " 결과"));
+    headText.appendChild(el("h2", "result-name", esc(r.name)));
+    headText.appendChild(el("p", "result-tagline", esc(r.tagline)));
+    head.appendChild(headText);
+    card.appendChild(head);
 
     var kws = el("div", "keywords");
     r.keywords.forEach(function (k) { kws.appendChild(el("span", "kw", esc("#" + k))); });
@@ -124,7 +129,7 @@
     card.appendChild(el("p", "result-desc", esc(r.desc)));
 
     var match = el("div", "best-match");
-    match.appendChild(el("p", "match-label", "💜 나와 잘 맞는 조합"));
+    match.appendChild(el("p", "match-label", "잘 맞는 조합"));
     match.appendChild(el("p", "match-text", esc(r.bestMatch)));
     card.appendChild(match);
     root.appendChild(card);
@@ -139,31 +144,32 @@
     drawCard(cv, r);
 
     var btns = el("div", "btn-group");
-    var save = el("button", "btn btn-primary", "🖼️ 결과 카드 저장하기");
+    var save = el("button", "btn btn-primary", "결과 카드 이미지 저장");
     save.type = "button";
     save.addEventListener("click", function () { saveCard(cv, r); });
-    var share = el("button", "btn btn-secondary", "🔗 친구에게 테스트 공유하기");
+    var share = el("button", "btn btn-secondary", "친구에게 테스트 공유하기");
     share.type = "button";
     share.addEventListener("click", function () { shareLink(share, r); });
     btns.appendChild(save);
     btns.appendChild(share);
     root.appendChild(btns);
 
-    // 다른 테스트 추천 (체류시간 및 페이지뷰 확대)
+    // 다른 테스트 추천
     var otherIds = Object.keys(allTests).filter(function (id) { return id !== testId; });
     if (otherIds.length > 0) {
       var more = el("section", "more-tests");
-      more.appendChild(el("p", "section-label", "🔥 다른 인기 테스트도 바로 해보기"));
+      more.appendChild(el("p", "section-label", "다른 테스트도 이어서 해보기"));
       var grid = el("div", "test-grid");
       otherIds.forEach(function (id) {
         var t = allTests[id];
         var a = el("a", "test-card");
         a.href = t.file || (id + ".html");
         a.appendChild(el("div", "t-emoji", t.emoji));
-        var info = el("div", "");
+        var info = el("div", "t-body");
         info.appendChild(el("div", "t-title", esc(t.title)));
         info.appendChild(el("div", "t-sub", esc(t.shortDesc || t.subtitle)));
         a.appendChild(info);
+        a.appendChild(el("span", "t-arrow", "→"));
         grid.appendChild(a);
       });
       more.appendChild(grid);
@@ -173,8 +179,8 @@
     // (1) 유형 맞춤 쿠팡 파트너스 검색 위젯
     var cp = el("div", "coupang-box");
     var hintTitle = r.itemHint
-      ? ("🛒 " + esc(r.name) + " 추천: " + esc(r.itemHint))
-      : "🛒 오늘 결과에 어울리는 물건, 쿠팡에서 찾아보기";
+      ? (esc(r.name) + " 추천 · " + esc(r.itemHint))
+      : "결과에 어울리는 상품 찾아보기";
     cp.appendChild(el("p", "coupang-title", hintTitle));
     var cfr = document.createElement("iframe");
     cfr.src = "https://coupa.ng/crvjyG";
@@ -189,19 +195,22 @@
     cp.appendChild(el("p", "ad-disclosure", "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."));
     root.appendChild(cp);
 
-    // (2) 골드박스 커스텀 배너 — 넓은 범위 랜딩(오늘의 특가)
+    // (2) 골드박스 커스텀 배너
     var gb = el("a", "cp-banner");
     gb.href = "https://link.coupang.com/a/i4UNHQXC1c";
     gb.target = "_blank";
     gb.rel = "noopener sponsored";
-    gb.appendChild(el("span", "cp-banner-title", "🎉 오늘의 골드박스 특가 보고 가기"));
-    gb.appendChild(el("span", "cp-banner-sub", "매일 바뀌는 한정 특가, 지금 뭘 살 수 있을까?"));
+    var gbText = el("div", "");
+    gbText.appendChild(el("span", "cp-banner-title", "오늘의 골드박스 한정 특가"));
+    gbText.appendChild(el("span", "cp-banner-sub", "매일 바뀌는 특가 상품 모아보기"));
+    gb.appendChild(gbText);
+    gb.appendChild(el("span", "cp-banner-pill", "보러가기 →"));
     root.appendChild(gb);
     root.appendChild(el("p", "ad-disclosure", "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."));
 
-    // (3) 다이나믹 배너 (식품 카테고리 베스트 캐러셀, 코드: 1060787)
+    // (3) 다이나믹 배너 (식품 카테고리 베스트 캐러셀)
     var dyn = el("div", "cp-dynamic");
-    dyn.appendChild(el("p", "coupang-title", "🛒 요즘 많이 사는 식품 베스트"));
+    dyn.appendChild(el("p", "coupang-title", "요즘 많이 찾는 식품 베스트"));
     var dg = document.createElement("div");
     dg.className = "cp-coupang-g";
     dyn.appendChild(dg);
@@ -213,17 +222,17 @@
     dIfr.scrolling = "no";
     dIfr.loading = "lazy";
     dIfr.title = "쿠팡 파트너스 식품 베스트";
-    dIfr.style.borderRadius = "10px";
+    dIfr.style.borderRadius = "8px";
     dg.appendChild(dIfr);
     dyn.appendChild(el("p", "ad-disclosure", "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."));
     root.appendChild(dyn);
 
-    // 애드센스 배너 자리 (비어 있을 때는 CSS로 숨김 처리, 승인 후 코드 삽입)
+    // 애드센스 배너 자리 (승인 후 코드 삽입)
     var ad = el("div", "ad-slot");
     ad.id = "ad-result-bottom";
     root.appendChild(ad);
 
-    var again = el("button", "btn btn-ghost", "↻ 이 테스트 다시 하기");
+    var again = el("button", "btn btn-ghost", "이 테스트 다시 하기");
     again.type = "button";
     again.addEventListener("click", function () {
       state = { idx: 0, scores: {}, history: [] };
@@ -236,40 +245,69 @@
   function drawCard(cv, r) {
     try {
       var ctx = cv.getContext("2d");
-      var g = ctx.createLinearGradient(0, 0, 0, cv.height);
-      g.addColorStop(0, r.color1);
-      g.addColorStop(1, r.color2);
-      ctx.fillStyle = g;
+      // 에디토리얼 페이퍼 톤 배경
+      ctx.fillStyle = "#F5F4F0";
       ctx.fillRect(0, 0, cv.width, cv.height);
 
-      // 상단 흰색 반투명 카드 느낌
-      ctx.fillStyle = "rgba(255,255,255,0.22)";
-      ctx.fillRect(72, 72, cv.width - 144, cv.height - 144);
+      // 화이트 메인 카드 프레임
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(68, 68, cv.width - 136, cv.height - 136);
+      ctx.strokeStyle = "#191919";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(68, 68, cv.width - 136, cv.height - 136);
 
-      ctx.fillStyle = "#1f2233";
-      ctx.font = "bold 44px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
+      // 상단 라벨 및 구분선
+      ctx.fillStyle = "#6E6E73";
+      ctx.font = "600 34px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("이이심테 · " + test.title, cv.width / 2, 170);
+      ctx.fillText("이이심테 · " + test.title, cv.width / 2, 165);
 
-      ctx.font = "280px sans-serif";
-      ctx.fillText(r.emoji, cv.width / 2, 540);
+      ctx.strokeStyle = "#E6E6E1";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(140, 210);
+      ctx.lineTo(cv.width - 140, 210);
+      ctx.stroke();
 
-      ctx.fillStyle = "#1f2233";
-      ctx.font = "bold 96px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
-      ctx.fillText(r.name, cv.width / 2, 760);
+      // 아이콘 원형 배지
+      ctx.fillStyle = "#F2F2EE";
+      ctx.beginPath();
+      ctx.arc(cv.width / 2, 435, 145, 0, Math.PI * 2);
+      ctx.fill();
 
-      ctx.fillStyle = "rgba(31,34,51,0.85)";
-      ctx.font = "48px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
-      ctx.fillText(r.tagline, cv.width / 2, 860);
+      ctx.font = "170px sans-serif";
+      ctx.fillText(r.emoji, cv.width / 2, 495);
 
+      // 유형명
+      ctx.fillStyle = "#191919";
+      ctx.font = "800 84px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
+      ctx.fillText(r.name, cv.width / 2, 715);
+
+      // 한 줄 설명
+      ctx.fillStyle = "#59595E";
+      ctx.font = "600 42px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
+      ctx.fillText(r.tagline, cv.width / 2, 795);
+
+      // 키워드
       var kwText = r.keywords.map(function (k) { return "#" + k; }).join("   ");
-      ctx.fillStyle = "rgba(31,34,51,0.72)";
-      ctx.font = "bold 38px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
-      ctx.fillText(kwText, cv.width / 2, 980);
+      ctx.fillStyle = "#E85D3F";
+      ctx.font = "700 36px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
+      ctx.fillText(kwText, cv.width / 2, 915);
 
-      ctx.fillStyle = "rgba(31,34,51,0.68)";
-      ctx.font = "36px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
-      ctx.fillText("이이심테 (ee-simte) · 나도 테스트 하러가기", cv.width / 2, 1210);
+      // 하단 구분선 및 브랜드 푸터
+      ctx.strokeStyle = "#E6E6E1";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(140, 1110);
+      ctx.lineTo(cv.width - 140, 1110);
+      ctx.stroke();
+
+      ctx.fillStyle = "#191919";
+      ctx.font = "700 32px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
+      ctx.fillText("ee-simte", cv.width / 2, 1185);
+      ctx.fillStyle = "#8A8A90";
+      ctx.font = "500 28px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
+      ctx.fillText("minja-e.github.io/ee-simte", cv.width / 2, 1230);
     } catch (e) {
       /* canvas 미지원 환경 무시 */
     }
@@ -299,7 +337,7 @@
     } else if (navigator.clipboard) {
       navigator.clipboard.writeText(payload.text + "\n" + payload.url).then(function () {
         var orig = btn.textContent;
-        btn.textContent = "✅ 링크와 결과를 복사했어요!";
+        btn.textContent = "링크와 결과를 복사했어요";
         setTimeout(function () { btn.textContent = orig; }, 2200);
       }, function () {});
     }
