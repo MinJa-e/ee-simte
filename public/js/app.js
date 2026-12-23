@@ -469,7 +469,7 @@
       ctx.fillStyle = "#6E6E73";
       ctx.font = "600 34px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("이이심테 · " + test.title, cv.width / 2, 165);
+      ctx.fillText("이이심테 · " + test.title, cv.width / 2, 165, 840);
 
       ctx.strokeStyle = "#E6E6E1";
       ctx.lineWidth = 2;
@@ -499,18 +499,18 @@
       // 유형명
       ctx.fillStyle = "#191919";
       ctx.font = "800 80px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
-      ctx.fillText(r.name, cv.width / 2, 755);
+      ctx.fillText(r.name, cv.width / 2, 755, 840);
 
       // 한 줄 설명
       ctx.fillStyle = "#59595E";
-      ctx.font = "600 40px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
-      ctx.fillText(r.tagline, cv.width / 2, 835);
+      ctx.font = "600 38px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
+      ctx.fillText(r.tagline, cv.width / 2, 835, 840);
 
       // 키워드
       var kwText = r.keywords.map(function (k) { return "#" + k; }).join("   ");
       ctx.fillStyle = "#E85D3F";
-      ctx.font = "700 35px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
-      ctx.fillText(kwText, cv.width / 2, 945);
+      ctx.font = "700 34px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
+      ctx.fillText(kwText, cv.width / 2, 945, 840);
 
       // 하단 구분선 및 브랜드 푸터
       ctx.strokeStyle = "#E6E6E1";
