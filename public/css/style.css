@@ -365,8 +365,19 @@ header.site-header {
   padding: 20px; margin-top: 24px;
 }
 .about-box h2 { font-size: 15px; font-weight: 700; margin-bottom: 8px; color: var(--ink); }
-.about-box p { font-size: 13.5px; color: var(--ink-secondary); margin-bottom: 8px; line-height: 1.68; }
+.about-box p { font-size: 13.5px; color: var(--ink-secondary); margin-bottom: 8px; line-height: 1.68; word-break: keep-all; }
 .about-box p:last-child { margin-bottom: 0; }
+
+.faq-item { border-top: 1px solid var(--border); padding: 11px 0; }
+.faq-item:first-of-type { margin-top: 8px; }
+.faq-item summary {
+  font-size: 13.5px; font-weight: 700; color: var(--ink); cursor: pointer;
+  list-style: none; display: flex; align-items: center; justify-content: space-between;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; font-size: 16px; color: var(--ink-muted); font-weight: 500; }
+.faq-item[open] summary::after { content: "−"; }
+.faq-item p { margin-top: 8px; font-size: 13px; color: var(--ink-secondary); }
 
 .error { color: var(--point); text-align: center; padding: 40px 0; }
 
