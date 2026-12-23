@@ -27,6 +27,35 @@
     });
   }
 
+  function buildReadableDesc(descText) {
+    var wrap = el("div", "result-desc");
+    var raw = String(descText || "").trim();
+    var sentences = raw.match(/[^.!?]+[.!?]+/g);
+    if (!sentences || sentences.length < 3) {
+      wrap.appendChild(el("p", "desc-lead", esc(raw)));
+      return wrap;
+    }
+
+    sentences = sentences.map(function (s) { return s.trim(); }).filter(Boolean);
+    var tip = sentences.pop();
+
+    var ul = el("ul", "desc-list");
+    sentences.forEach(function (s) {
+      var li = el("li", "desc-item");
+      li.appendChild(el("span", "desc-bullet", "•"));
+      li.appendChild(el("span", "desc-text", esc(s)));
+      ul.appendChild(li);
+    });
+    wrap.appendChild(ul);
+
+    var tipBox = el("div", "desc-tip");
+    tipBox.appendChild(el("span", "desc-tip-label", "✦ 한 줄 팁"));
+    tipBox.appendChild(el("p", "desc-tip-text", esc(tip)));
+    wrap.appendChild(tipBox);
+
+    return wrap;
+  }
+
   function getSharedTypeKey() {
     try {
       var params = new URLSearchParams(location.search);
@@ -149,7 +178,7 @@
     r.keywords.forEach(function (k) { kws.appendChild(el("span", "kw", esc("#" + k))); });
     card.appendChild(kws);
 
-    card.appendChild(el("p", "result-desc", esc(r.desc)));
+    card.appendChild(buildReadableDesc(r.desc));
 
     var match = el("div", "best-match");
     match.appendChild(el("p", "match-label", "잘 맞는 조합"));

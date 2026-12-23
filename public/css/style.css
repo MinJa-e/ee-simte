@@ -193,12 +193,33 @@ header.site-header {
   border-radius: 6px; padding: 4px 9px;
 }
 .result-desc {
-  font-size: 14.5px; color: #2c2c30; background: #fafaf8; border: 1px solid var(--border);
-  border-radius: var(--radius-sm); padding: 16px; margin-top: 16px; line-height: 1.78;
+  font-size: 14px; color: #2c2c30; background: #fafaf8; border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 16px; margin-top: 16px; line-height: 1.65;
+  word-break: keep-all;
+}
+.desc-list {
+  list-style: none; display: flex; flex-direction: column; gap: 10px;
+}
+.desc-item {
+  display: flex; align-items: flex-start; gap: 8px;
+}
+.desc-bullet {
+  color: var(--point); font-weight: 800; line-height: 1.55; flex-shrink: 0;
+}
+.desc-text { flex: 1; color: #2c2c30; }
+.desc-tip {
+  margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border-strong);
+}
+.desc-tip-label {
+  display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--ink);
+  margin-bottom: 4px;
+}
+.desc-tip-text {
+  font-size: 13.5px; color: var(--ink-secondary); line-height: 1.6;
 }
 .best-match {
   background: var(--point-soft); border-radius: var(--radius-sm);
-  padding: 13px 15px; margin-top: 12px;
+  padding: 13px 15px; margin-top: 12px; word-break: keep-all;
 }
 .match-label { font-size: 12px; font-weight: 700; color: var(--point); }
 .match-text { font-size: 13.5px; color: var(--ink); margin-top: 3px; line-height: 1.55; }
