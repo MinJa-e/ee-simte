@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="이이심테 — 1분 만에 끝내는 무료 심리테스트">
 <meta name="twitter:description" content="로그인 없이 1분 만에 알아보는 나의 성향. 결과 이미지 카드까지 무료 제공.">
 <meta name="twitter:image" content="https://minja-e.github.io/ee-simte/og-image.png">
-<link rel="stylesheet" href="css/style.css?v=23">
+<link rel="stylesheet" href="css/style.css?v=24">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -393,7 +393,10 @@
     if (id && done.indexOf(id) !== -1) {
       doneCount += 1;
       var saved = resMap[id];
-      if (saved) savedItems.push(saved);
+      if (saved) {
+        saved.id = id;
+        savedItems.push(saved);
+      }
       var title = c.querySelector(".t-title");
       if (title) {
         var b = document.createElement("span");
@@ -412,8 +415,10 @@
     if (pBox && pChips) {
       pTitle.textContent = "내 성향 요약 (" + savedItems.length + "종 완료)";
       savedItems.forEach(function (item) {
-        var chip = document.createElement("span");
+        var chip = document.createElement("a");
         chip.className = "profile-chip";
+        chip.href = (item.file || (item.id + ".html")) + "?mine=1";
+        chip.style.textDecoration = "none";
         chip.textContent = item.emoji + " " + item.name;
         pChips.appendChild(chip);
       });

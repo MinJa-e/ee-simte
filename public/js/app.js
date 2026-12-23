@@ -91,6 +91,16 @@
     }
   }
 
+  function getSavedResult() {
+    try {
+      var map = JSON.parse(localStorage.getItem("eesimte_results") || "{}");
+      var saved = map[testId];
+      return (saved && saved.key && test.types[saved.key]) ? saved : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
   function renderIntro() {
     root.innerHTML = "";
     var sharedKey = getSharedTypeKey();
@@ -119,6 +129,18 @@
       window.scrollTo(0, 0);
     });
     box.appendChild(btn);
+
+    var prev = getSavedResult();
+    if (prev) {
+      var prevBtn = el("button", "btn btn-secondary", "이전 결과 바로 보기 (" + esc(prev.name) + ")");
+      prevBtn.type = "button";
+      prevBtn.addEventListener("click", function () {
+        renderResult(prev.key, prev.pct || null);
+        window.scrollTo(0, 0);
+      });
+      box.appendChild(prevBtn);
+    }
+
     root.appendChild(box);
   }
 
@@ -186,7 +208,7 @@
     return best;
   }
 
-  function markDone(id, typeKey, r) {
+  function markDone(id, typeKey, r, topPct) {
     try {
       var list = JSON.parse(localStorage.getItem("eesimte_done") || "[]");
       if (list.indexOf(id) === -1) {
@@ -194,7 +216,7 @@
         localStorage.setItem("eesimte_done", JSON.stringify(list));
       }
       var map = JSON.parse(localStorage.getItem("eesimte_results") || "{}");
-      map[id] = { key: typeKey, name: r.name, emoji: r.emoji, title: test.title };
+      map[id] = { key: typeKey, name: r.name, emoji: r.emoji, title: test.title, file: test.file || (id + ".html"), pct: topPct || null };
       localStorage.setItem("eesimte_results", JSON.stringify(map));
     } catch (e) {}
   }
@@ -225,12 +247,15 @@
     return box;
   }
 
-  function renderResult() {
-    var bestKey = calcResultKey();
+  function renderResult(overrideKey, overridePct) {
+    var bestKey = overrideKey || calcResultKey();
     var r = test.types[bestKey];
     var total = test.questions.length || 8;
-    var topPct = Math.round(((state.scores[bestKey] || 0) / total) * 100);
-    markDone(testId, bestKey, r);
+    var hasLiveScores = Object.keys(state.scores).length > 0 && !overrideKey;
+    var topPct = hasLiveScores ? Math.round(((state.scores[bestKey] || 0) / total) * 100) : (overridePct || null);
+    if (hasLiveScores) {
+      markDone(testId, bestKey, r, topPct);
+    }
     root.innerHTML = "";
 
     var card = el("div", "result-card");
@@ -248,7 +273,9 @@
     card.appendChild(kws);
 
     card.appendChild(buildReadableDesc(r.desc));
-    card.appendChild(buildScoreBars(bestKey));
+    if (hasLiveScores) {
+      card.appendChild(buildScoreBars(bestKey));
+    }
 
     var match = el("div", "best-match");
     match.appendChild(el("p", "match-label", "잘 맞는 조합"));
@@ -559,10 +586,24 @@
     }
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", renderIntro);
-  } else {
+  function boot() {
+    try {
+      var params = new URLSearchParams(location.search);
+      if (params.get("mine") === "1") {
+        var prev = getSavedResult();
+        if (prev) {
+          renderResult(prev.key, prev.pct || null);
+          return;
+        }
+      }
+    } catch (e) {}
     renderIntro();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
   }
 
   // 데스크톱 빠른 진행: 숫자키 1~4로 선택, Backspace로 이전 질문
