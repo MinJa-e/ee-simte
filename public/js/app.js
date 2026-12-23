@@ -563,4 +563,21 @@
   } else {
     renderIntro();
   }
+
+  // 데스크톱 빠른 진행: 숫자키 1~4로 선택, Backspace로 이전 질문
+  document.addEventListener("keydown", function (e) {
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+    var opts = root.querySelectorAll(".options .opt");
+    if (!opts.length) return;
+    if (e.key >= "1" && e.key <= "4") {
+      var idx = parseInt(e.key, 10) - 1;
+      if (opts[idx]) opts[idx].click();
+    } else if (e.key === "Backspace") {
+      var back = root.querySelector(".btn-back");
+      if (back) {
+        e.preventDefault();
+        back.click();
+      }
+    }
+  });
 })();
