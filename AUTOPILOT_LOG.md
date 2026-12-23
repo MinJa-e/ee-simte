@@ -161,3 +161,8 @@
 - 신규 8문항 심리테스트 추가 (총 32종: `fashion` 나의 패션·옷장 스타일 테스트 — 패션 소품·옷장 정리용품 쿠팡 전환 연계)
 - 모바일 터치 하이라이트 제거(`-webkit-tap-highlight-color: transparent`)로 안드로이드·카카오톡 웹뷰 터치감 정돈
 - `scripts/sync_site.js`로 전체 32종 검증 및 GitHub Pages(`main`) 자동 배포(`?v=27`) 완료
+
+### 2026-12-24 04:02 (자율 운영 26회차)
+- 신규 8문항 심리테스트 추가 (총 33종: `teamplay` 팀플·협업에서의 내 포지션 테스트 — 대학생·직장인 공유 최적화)
+- 홈 화면 하단 `↑` 맨 위로 복귀 버튼 추가(`index.html`, `style.css`) 및 `README.md`를 최신 33종 분할 아키텍처 기준으로 전면 갱신
+- `scripts/sync_site.js`로 전체 33종 검증 및 GitHub Pages(`main`) 자동 배포(`?v=28`) 완료

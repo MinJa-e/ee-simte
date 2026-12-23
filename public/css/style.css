@@ -401,6 +401,15 @@ header.site-header {
 .faq-item[open] summary::after { content: "−"; }
 .faq-item p { margin-top: 8px; font-size: 13px; color: var(--ink-secondary); }
 
+.top-btn {
+  position: fixed; right: 18px; bottom: 22px; width: 42px; height: 42px;
+  border-radius: 999px; background: var(--ink); color: #ffffff; border: none;
+  font-size: 16px; font-weight: 700; cursor: pointer; opacity: 0; pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.15s ease; z-index: 20;
+}
+.top-btn.is-visible { opacity: 0.9; pointer-events: auto; }
+.top-btn:active { transform: scale(0.94); }
+
 .error { color: var(--point); text-align: center; padding: 40px 0; }
 
 /* 애드센스 광고 슬롯: 비어 있을 때는 숨김 */
