@@ -138,6 +138,17 @@ for (const id of ids) {
   if (!sitemap.includes(f)) errors.push('sitemap.xml missing ' + f);
 }
 
+// Validate inline script in index.html
+const inlineScripts = indexHtml.match(/<script>([\s\S]*?)<\/script>/g) || [];
+inlineScripts.forEach((blk, idx) => {
+  const code = blk.replace(/^<script>|<\/script>$/g, '');
+  try {
+    new vm.Script(code);
+  } catch (e) {
+    errors.push('index.html inline script #' + (idx + 1) + ': ' + e.message);
+  }
+});
+
 if (errors.length) {
   console.error('SYNC_ERRORS:', errors);
   process.exit(1);
