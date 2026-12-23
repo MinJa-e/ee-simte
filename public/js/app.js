@@ -124,13 +124,14 @@
   function renderQuestion() {
     var q = test.questions[state.idx];
     root.innerHTML = "";
+    var wrapQ = el("div", "fade-in");
 
     var progress = el("div", "progress-wrap");
     var bar = el("div", "progress-bar");
     var pct = Math.round(((state.idx + 1) / test.questions.length) * 100);
     bar.style.width = pct + "%";
     progress.appendChild(bar);
-    root.appendChild(progress);
+    wrapQ.appendChild(progress);
 
     var topRow = el("div", "q-top-row");
     if (state.idx > 0) {
@@ -150,9 +151,9 @@
     }
     topRow.appendChild(el("p", "q-count", (state.idx + 1) + " / " + test.questions.length));
     topRow.appendChild(el("span", "q-spacer", ""));
-    root.appendChild(topRow);
+    wrapQ.appendChild(topRow);
 
-    root.appendChild(el("h2", "question", esc(q.q)));
+    wrapQ.appendChild(el("h2", "question", esc(q.q)));
 
     var list = el("div", "options");
     q.options.forEach(function (opt) {
@@ -171,7 +172,8 @@
       });
       list.appendChild(b);
     });
-    root.appendChild(list);
+    wrapQ.appendChild(list);
+    root.appendChild(wrapQ);
   }
 
   function calcResultKey() {
@@ -278,9 +280,21 @@
     cv.id = "share-canvas";
     cv.width = 1080;
     cv.height = 1350;
-    canvasWrap.appendChild(cv);
-    root.appendChild(canvasWrap);
     drawCard(cv, r, topPct);
+    var cardDataUrl = "";
+    try { cardDataUrl = cv.toDataURL("image/png"); } catch (e) {}
+    if (cardDataUrl) {
+      var img = document.createElement("img");
+      img.id = "share-image";
+      img.className = "share-image";
+      img.src = cardDataUrl;
+      img.alt = test.title + " 결과 카드 — " + r.name;
+      canvasWrap.appendChild(img);
+      canvasWrap.appendChild(el("p", "canvas-hint", "카카오톡·인앱 브라우저에서는 위 카드를 길게 눌러 저장할 수 있어요."));
+    } else {
+      canvasWrap.appendChild(cv);
+    }
+    root.appendChild(canvasWrap);
 
     var btns = el("div", "btn-group");
     var save = el("button", "btn btn-primary", "결과 카드 이미지 저장");
@@ -502,21 +516,45 @@
     }
   }
 
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
   function shareLink(btn, r, bestKey) {
     var shareUrl = location.origin + location.pathname + (bestKey ? ("?r=" + encodeURIComponent(bestKey)) : "");
+    var shareText = "나의 유형은 [" + r.name + "]! 너는 어떤 유형일까?";
+    var copyFull = shareText + "\n" + shareUrl;
     var payload = {
       title: "이이심테 — " + test.title,
-      text: "나의 유형은 [" + r.name + "]! 너는 어떤 유형일까?",
+      text: shareText,
       url: shareUrl
     };
+    function showCopied() {
+      var orig = btn.textContent;
+      btn.textContent = "링크와 결과를 복사했어요";
+      setTimeout(function () { btn.textContent = orig; }, 2200);
+    }
     if (navigator.share) {
       navigator.share(payload).catch(function () {});
-    } else if (navigator.clipboard) {
-      navigator.clipboard.writeText(payload.text + "\n" + payload.url).then(function () {
-        var orig = btn.textContent;
-        btn.textContent = "링크와 결과를 복사했어요";
-        setTimeout(function () { btn.textContent = orig; }, 2200);
-      }, function () {});
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(copyFull).then(showCopied, function () {
+        if (fallbackCopy(copyFull)) showCopied();
+      });
+    } else if (fallbackCopy(copyFull)) {
+      showCopied();
     }
   }
 

@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="이이심테 — 1분 만에 끝내는 무료 심리테스트">
 <meta name="twitter:description" content="로그인 없이 1분 만에 알아보는 나의 성향. 결과 이미지 카드까지 무료 제공.">
 <meta name="twitter:image" content="https://minja-e.github.io/ee-simte/og-image.png">
-<link rel="stylesheet" href="css/style.css?v=13">
+<link rel="stylesheet" href="css/style.css?v=14">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -332,15 +332,36 @@
         pChips.appendChild(chip);
       });
       pBox.classList.add("is-visible");
-      if (copyBtn && navigator.clipboard) {
+      if (copyBtn) {
         copyBtn.addEventListener("click", function () {
           var summary = "이이심테 내 성향 요약\n" +
             savedItems.map(function (it) { return "· " + it.title + ": " + it.emoji + " " + it.name; }).join("\n") +
             "\n👉 https://minja-e.github.io/ee-simte/";
-          navigator.clipboard.writeText(summary).then(function () {
+          function doneCopy() {
             copyBtn.textContent = "복사 완료";
             setTimeout(function () { copyBtn.textContent = "요약 복사"; }, 2000);
-          }, function () {});
+          }
+          function fallback(txt) {
+            try {
+              var ta = document.createElement("textarea");
+              ta.value = txt;
+              ta.setAttribute("readonly", "");
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.select();
+              var ok = document.execCommand("copy");
+              document.body.removeChild(ta);
+              return ok;
+            } catch (e) { return false; }
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(summary).then(doneCopy, function () {
+              if (fallback(summary)) doneCopy();
+            });
+          } else if (fallback(summary)) {
+            doneCopy();
+          }
         });
       }
     }
