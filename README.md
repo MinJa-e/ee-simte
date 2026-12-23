@@ -17,13 +17,13 @@ GitHub Pages 자동 배포 + 쿠팡 파트너스 연동 + 구글 애드센스 �
 - `public/<id>.html` — 개별 심리테스트 페이지 (40종)
 - `public/js/app.js` — 테스트 진행·결과·공유·케미 비교 로직
 - `public/js/catalog.js`, `public/js/tests/<id>.js` — 페이지별 분할 데이터
-- `public/js/data.js` — 마스터 테스트 데이터
+- `data/tests.json` — 마스터 테스트 데이터 (배포 번들 외부 관리)
 - `scripts/sync_site.js` — 분할 JS 생성·SEO 구조화 데이터 동기화·전수 검증 스크립트
 - `PROMO_KIT.md`, `promo_images/` — 소셜 미디어·블로그 홍보 문구 및 1080×1080 카드 이미지
 - `AUTOPILOT_LOG.md` — 자율 운영 작업 기록
 
 ## 새 테스트 추가 및 검증
-1. `public/js/data.js`에 8문항·4유형 테스트 블록 추가
+1. `data/tests.json`에 8문항·4유형 테스트 블록 추가
 2. `public/<id>.html` 생성 및 `public/index.html`, `public/sitemap.xml` 등록
 3. `node scripts/sync_site.js <버전>` 실행으로 분할 JS·SEO·무결성 일괄 검증
 4. `main` 브랜치에 푸시하면 `.github/workflows/pages.yml`이 자동 배포

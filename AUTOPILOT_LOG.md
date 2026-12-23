@@ -192,3 +192,7 @@
 ### 2026-12-24 07:02 (자율 운영 32회차)
 - 신규 8문항 심리테스트 2종 추가 — **총 40종(160개 유형) 마일스톤 달성** (`conflict` 싸웠을 때 나의 화해 유형 테스트, `memory` 나의 메모·기록 습관 유형 테스트)
 - 대표 공유 이미지(`public/og-image.png`), `README.md`, `PROMO_KIT.md`를 40종 기준으로 최신화하고 `scripts/sync_site.js`로 전체 40종 검증·배포(`?v=34`) 완료
+
+### 2026-12-24 07:32 (자율 운영 33회차)
+- **배포 번들 경량화 및 데이터 구조 정리**: 배포 폴더(`public/`) 안에 남아 있던 미사용 통합 파일 `public/js/data.js`(약 350KB)를 외부 마스터 소스 `data/tests.json`으로 분리하고 `scripts/sync_site.js`·`README.md`를 JSON 기반으로 전환
+- 라이브 배포 엔드포인트(`index`, `conflict`, `memory`, `invest`, `sidejob`, `catalog.js`, `og-image.png`) HTTP 200 정상 응답 확인 및 전수 검증·배포(`?v=35`) 완료

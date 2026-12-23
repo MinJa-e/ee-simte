@@ -4,13 +4,10 @@ const fs = require('fs');
 const vm = require('vm');
 const path = require('path');
 
-const version = process.argv[2] || '20';
-const ctx = { window: {} };
-vm.createContext(ctx);
-vm.runInContext(fs.readFileSync('public/js/data.js', 'utf8'), ctx);
+const version = process.argv[2] || '35';
 new vm.Script(fs.readFileSync('public/js/app.js', 'utf8'));
 
-const tests = ctx.window.EESIMTE_TESTS;
+const tests = JSON.parse(fs.readFileSync('data/tests.json', 'utf8'));
 const ids = Object.keys(tests);
 const errors = [];
 
