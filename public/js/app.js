@@ -183,9 +183,20 @@
     return best;
   }
 
+  function markDone(id) {
+    try {
+      var list = JSON.parse(localStorage.getItem("eesimte_done") || "[]");
+      if (list.indexOf(id) === -1) {
+        list.push(id);
+        localStorage.setItem("eesimte_done", JSON.stringify(list));
+      }
+    } catch (e) {}
+  }
+
   function renderResult() {
     var bestKey = calcResultKey();
     var r = test.types[bestKey];
+    markDone(testId);
     root.innerHTML = "";
 
     var card = el("div", "result-card");

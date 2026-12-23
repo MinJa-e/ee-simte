@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이이심테 — 1분 만에 끝내는 무료 심리테스트 모음</title>
-<meta name="description" content="로그인 없이 1분 만에 즐기는 무료 심리테스트 9종! 쇼핑 본능, 수면 습관, 카페 음료, 여행 스타일, 돈 성향, 연애 스타일, 직장 생존력, 번아웃 회복, 연말 회식 유형까지 확인해 보세요.">
+<meta name="description" content="로그인 없이 1분 만에 즐기는 무료 심리테스트 11종! 카톡 답장, 주말 유형, 쇼핑 본능, 수면 습관, 카페 음료, 여행 스타일, 돈 성향, 연애 스타일, 직장 생존력, 번아웃 회복까지 확인해 보세요.">
 <link rel="canonical" href="https://minja-e.github.io/ee-simte/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="이이심테">
@@ -16,7 +16,7 @@
 <meta name="twitter:title" content="이이심테 — 1분 만에 끝내는 무료 심리테스트">
 <meta name="twitter:description" content="로그인 없이 1분 만에 알아보는 나의 성향. 결과 이미지 카드까지 무료 제공.">
 <meta name="twitter:image" content="https://minja-e.github.io/ee-simte/og-image.png">
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=5">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -36,34 +36,57 @@
   <section class="hero">
     <h1>심심할 때 1분,<br>나를 가볍게 알아가는 테스트</h1>
     <p>로그인 없이 바로 시작하고 결과 카드까지 저장할 수 있어요.</p>
+    <button type="button" class="random-bar" id="random-test-btn">
+      <span>
+        <span class="random-bar-text">뭐 할지 고민된다면?</span>
+        <span class="random-bar-sub">아직 안 해본 테스트 중 하나를 바로 열어드려요</span>
+      </span>
+      <span class="random-bar-cta">랜덤 시작 →</span>
+    </button>
   </section>
 
   <p class="section-label">테스트 목록</p>
   <div class="filter-tabs" role="tablist" aria-label="테스트 카테고리">
-    <button type="button" class="filter-tab active" data-cat="all">전체 9</button>
+    <button type="button" class="filter-tab active" data-cat="all">전체 11</button>
     <button type="button" class="filter-tab" data-cat="life">성격·일상</button>
     <button type="button" class="filter-tab" data-cat="work">직장·돈</button>
     <button type="button" class="filter-tab" data-cat="love">연애·관계</button>
   </div>
 
   <div class="test-grid" id="home-test-grid">
-    <a class="test-card" href="shopping.html" data-cat="work">
+    <a class="test-card" href="kakao.html" data-cat="love" data-id="kakao">
+      <div class="t-emoji">💬</div>
+      <div class="t-body">
+        <div class="t-title">카톡 답장 스타일 테스트<span class="badge-new">NEW</span></div>
+        <div class="t-sub">1초 칼답형 vs 알림창 미리보기형 vs 이모티콘 장인 · 8문항</div>
+      </div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="test-card" href="weekend.html" data-cat="life" data-id="weekend">
+      <div class="t-emoji">🛋️</div>
+      <div class="t-body">
+        <div class="t-title">나의 주말 보내는 유형 테스트<span class="badge-new">NEW</span></div>
+        <div class="t-sub">이불 속 집콕형 vs 약속 풀가동형 vs 갓생 청산형 · 8문항</div>
+      </div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="test-card" href="shopping.html" data-cat="work" data-id="shopping">
       <div class="t-emoji">🛒</div>
       <div class="t-body">
-        <div class="t-title">나의 쇼핑 본능 테스트<span class="badge-new">NEW</span></div>
+        <div class="t-title">나의 쇼핑 본능 테스트<span class="badge-hot">인기</span></div>
         <div class="t-sub">리뷰 정독형 vs 새벽 충동결제형 vs 핫딜 사냥꾼 · 8문항</div>
       </div>
       <span class="t-arrow">→</span>
     </a>
-    <a class="test-card" href="sleep.html" data-cat="life">
+    <a class="test-card" href="sleep.html" data-cat="life" data-id="sleep">
       <div class="t-emoji">🌙</div>
       <div class="t-body">
-        <div class="t-title">나의 수면 습관 유형 테스트<span class="badge-new">NEW</span></div>
+        <div class="t-title">나의 수면 습관 유형 테스트</div>
         <div class="t-sub">새벽 올빼미형부터 알람 5개 스누즈형까지 · 8문항</div>
       </div>
       <span class="t-arrow">→</span>
     </a>
-    <a class="test-card" href="coffee.html" data-cat="life">
+    <a class="test-card" href="coffee.html" data-cat="life" data-id="coffee">
       <div class="t-emoji">☕</div>
       <div class="t-body">
         <div class="t-title">카페 음료 성격 테스트</div>
@@ -71,7 +94,7 @@
       </div>
       <span class="t-arrow">→</span>
     </a>
-    <a class="test-card" href="travel.html" data-cat="life">
+    <a class="test-card" href="travel.html" data-cat="life" data-id="travel">
       <div class="t-emoji">✈️</div>
       <div class="t-body">
         <div class="t-title">나의 여행 스타일 테스트</div>
@@ -79,7 +102,7 @@
       </div>
       <span class="t-arrow">→</span>
     </a>
-    <a class="test-card" href="money.html" data-cat="work">
+    <a class="test-card" href="money.html" data-cat="work" data-id="money">
       <div class="t-emoji">💰</div>
       <div class="t-body">
         <div class="t-title">나의 돈 성향 테스트<span class="badge-hot">인기</span></div>
@@ -87,7 +110,7 @@
       </div>
       <span class="t-arrow">→</span>
     </a>
-    <a class="test-card" href="love.html" data-cat="love">
+    <a class="test-card" href="love.html" data-cat="love" data-id="love">
       <div class="t-emoji">💘</div>
       <div class="t-body">
         <div class="t-title">나의 연애 스타일 테스트<span class="badge-hot">인기</span></div>
@@ -95,7 +118,7 @@
       </div>
       <span class="t-arrow">→</span>
     </a>
-    <a class="test-card" href="work.html" data-cat="work">
+    <a class="test-card" href="work.html" data-cat="work" data-id="work">
       <div class="t-emoji">🏢</div>
       <div class="t-body">
         <div class="t-title">직장 생존력 테스트</div>
@@ -103,7 +126,7 @@
       </div>
       <span class="t-arrow">→</span>
     </a>
-    <a class="test-card" href="burnout.html" data-cat="life">
+    <a class="test-card" href="burnout.html" data-cat="life" data-id="burnout">
       <div class="t-emoji">🔋</div>
       <div class="t-body">
         <div class="t-title">번아웃 회복 유형 테스트</div>
@@ -111,7 +134,7 @@
       </div>
       <span class="t-arrow">→</span>
     </a>
-    <a class="test-card" href="hoesik.html" data-cat="work">
+    <a class="test-card" href="hoesik.html" data-cat="work" data-id="hoesik">
       <div class="t-emoji">🍻</div>
       <div class="t-body">
         <div class="t-title">연말 회식 성향 테스트</div>
@@ -162,7 +185,7 @@
 <script>
 (function () {
   var tabs = document.querySelectorAll(".filter-tab");
-  var cards = document.querySelectorAll("#home-test-grid .test-card");
+  var cards = Array.prototype.slice.call(document.querySelectorAll("#home-test-grid .test-card"));
   tabs.forEach(function (tab) {
     tab.addEventListener("click", function () {
       var cat = tab.getAttribute("data-cat");
@@ -173,6 +196,32 @@
       });
     });
   });
+
+  // 완료한 테스트 배지 표시 + 미참여 우선 랜덤 시작
+  var done = [];
+  try { done = JSON.parse(localStorage.getItem("eesimte_done") || "[]"); } catch (e) {}
+  cards.forEach(function (c) {
+    var id = c.getAttribute("data-id");
+    if (id && done.indexOf(id) !== -1) {
+      var title = c.querySelector(".t-title");
+      if (title) {
+        var b = document.createElement("span");
+        b.className = "badge-done";
+        b.textContent = "완료";
+        title.appendChild(b);
+      }
+    }
+  });
+
+  var randBtn = document.getElementById("random-test-btn");
+  if (randBtn) {
+    randBtn.addEventListener("click", function () {
+      var pool = cards.filter(function (c) { return done.indexOf(c.getAttribute("data-id")) === -1; });
+      if (!pool.length) pool = cards;
+      var pick = pool[Math.floor(Math.random() * pool.length)];
+      if (pick) location.href = pick.getAttribute("href");
+    });
+  }
 })();
 </script>
 </body>
