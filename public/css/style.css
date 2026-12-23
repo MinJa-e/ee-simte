@@ -133,8 +133,22 @@ header.site-header {
 .random-bar {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 13px 16px; margin-top: 16px; cursor: pointer; width: 100%; font-family: inherit;
+  padding: 13px 16px; margin-top: 10px; cursor: pointer; width: 100%; font-family: inherit;
   text-align: left; transition: border-color 0.15s ease;
+}
+.today-pick {
+  display: flex; align-items: center; gap: 10px; text-decoration: none;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 12px 15px; margin-top: 16px; transition: border-color 0.15s ease;
+}
+.today-pick:hover { border-color: var(--ink); }
+.today-tag {
+  font-size: 11px; font-weight: 700; background: var(--point-soft); color: var(--point);
+  padding: 3px 8px; border-radius: 6px; flex-shrink: 0;
+}
+.today-title {
+  font-size: 13.5px; font-weight: 700; color: var(--ink); flex: 1;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .random-bar:hover { border-color: var(--ink); }
 .random-bar-text { font-size: 13.5px; font-weight: 700; color: var(--ink); }
