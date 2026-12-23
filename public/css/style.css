@@ -144,6 +144,28 @@ header.site-header {
   padding: 6px 11px; border-radius: 999px; flex-shrink: 0;
 }
 
+/* 내 결과 요약 카드 */
+.profile-box {
+  display: none; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 15px 16px; margin-top: 12px;
+}
+.profile-box.is-visible { display: block; }
+.profile-head {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;
+}
+.profile-title { font-size: 13px; font-weight: 700; color: var(--ink); }
+.profile-copy {
+  background: var(--surface-subtle); border: none; border-radius: 999px;
+  font-family: inherit; font-size: 11.5px; font-weight: 700; color: var(--ink-secondary);
+  padding: 5px 10px; cursor: pointer;
+}
+.profile-copy:hover { background: var(--ink); color: #ffffff; }
+.profile-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.profile-chip {
+  font-size: 12px; font-weight: 600; color: var(--ink); background: var(--bg);
+  border: 1px solid var(--border); border-radius: 8px; padding: 5px 9px;
+}
+
 /* 버튼 */
 .btn {
   display: block; width: 100%; border: 1px solid transparent; border-radius: var(--radius-sm);

@@ -17,7 +17,7 @@
 <meta name="twitter:title" content="이이심테 — 1분 만에 끝내는 무료 심리테스트">
 <meta name="twitter:description" content="로그인 없이 1분 만에 알아보는 나의 성향. 결과 이미지 카드까지 무료 제공.">
 <meta name="twitter:image" content="https://minja-e.github.io/ee-simte/og-image.png">
-<link rel="stylesheet" href="css/style.css?v=9">
+<link rel="stylesheet" href="css/style.css?v=10">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -44,6 +44,13 @@
       </span>
       <span class="random-bar-cta">랜덤 시작 →</span>
     </button>
+    <div class="profile-box" id="my-profile-box">
+      <div class="profile-head">
+        <span class="profile-title" id="my-profile-title">내 성향 요약</span>
+        <button type="button" class="profile-copy" id="copy-profile-btn">요약 복사</button>
+      </div>
+      <div class="profile-chips" id="my-profile-chips"></div>
+    </div>
   </section>
 
   <p class="section-label">테스트 목록</p>
@@ -229,22 +236,55 @@
   var activeCat = "all";
 
   var done = [];
+  var resMap = {};
   try { done = JSON.parse(localStorage.getItem("eesimte_done") || "[]"); } catch (e) {}
+  try { resMap = JSON.parse(localStorage.getItem("eesimte_results") || "{}"); } catch (e) {}
 
   var doneCount = 0;
+  var savedItems = [];
   cards.forEach(function (c) {
     var id = c.getAttribute("data-id");
     if (id && done.indexOf(id) !== -1) {
       doneCount += 1;
+      var saved = resMap[id];
+      if (saved) savedItems.push(saved);
       var title = c.querySelector(".t-title");
       if (title) {
         var b = document.createElement("span");
         b.className = "badge-done";
-        b.textContent = "완료";
+        b.textContent = saved ? saved.name : "완료";
         title.appendChild(b);
       }
     }
   });
+
+  if (savedItems.length >= 2) {
+    var pBox = document.getElementById("my-profile-box");
+    var pTitle = document.getElementById("my-profile-title");
+    var pChips = document.getElementById("my-profile-chips");
+    var copyBtn = document.getElementById("copy-profile-btn");
+    if (pBox && pChips) {
+      pTitle.textContent = "내 성향 요약 (" + savedItems.length + "종 완료)";
+      savedItems.forEach(function (item) {
+        var chip = document.createElement("span");
+        chip.className = "profile-chip";
+        chip.textContent = item.emoji + " " + item.name;
+        pChips.appendChild(chip);
+      });
+      pBox.classList.add("is-visible");
+      if (copyBtn && navigator.clipboard) {
+        copyBtn.addEventListener("click", function () {
+          var summary = "이이심테 내 성향 요약\n" +
+            savedItems.map(function (it) { return "· " + it.title + ": " + it.emoji + " " + it.name; }).join("\n") +
+            "\n👉 https://minja-e.github.io/ee-simte/";
+          navigator.clipboard.writeText(summary).then(function () {
+            copyBtn.textContent = "복사 완료";
+            setTimeout(function () { copyBtn.textContent = "요약 복사"; }, 2000);
+          }, function () {});
+        });
+      }
+    }
+  }
 
   if (doneCount > 0) {
     var rSub = document.getElementById("random-bar-sub");

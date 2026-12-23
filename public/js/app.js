@@ -183,13 +183,16 @@
     return best;
   }
 
-  function markDone(id) {
+  function markDone(id, typeKey, r) {
     try {
       var list = JSON.parse(localStorage.getItem("eesimte_done") || "[]");
       if (list.indexOf(id) === -1) {
         list.push(id);
         localStorage.setItem("eesimte_done", JSON.stringify(list));
       }
+      var map = JSON.parse(localStorage.getItem("eesimte_results") || "{}");
+      map[id] = { key: typeKey, name: r.name, emoji: r.emoji, title: test.title };
+      localStorage.setItem("eesimte_results", JSON.stringify(map));
     } catch (e) {}
   }
 
@@ -222,7 +225,9 @@
   function renderResult() {
     var bestKey = calcResultKey();
     var r = test.types[bestKey];
-    markDone(testId);
+    var total = test.questions.length || 8;
+    var topPct = Math.round(((state.scores[bestKey] || 0) / total) * 100);
+    markDone(testId, bestKey, r);
     root.innerHTML = "";
 
     var card = el("div", "result-card");
@@ -255,7 +260,7 @@
     cv.height = 1350;
     canvasWrap.appendChild(cv);
     root.appendChild(canvasWrap);
-    drawCard(cv, r);
+    drawCard(cv, r, topPct);
 
     var btns = el("div", "btn-group");
     var save = el("button", "btn btn-primary", "결과 카드 이미지 저장");
@@ -384,7 +389,7 @@
     root.appendChild(again);
   }
 
-  function drawCard(cv, r) {
+  function drawCard(cv, r, topPct) {
     try {
       var ctx = cv.getContext("2d");
       // 에디토리얼 페이퍼 톤 배경
@@ -414,27 +419,36 @@
       // 아이콘 원형 배지
       ctx.fillStyle = "#F2F2EE";
       ctx.beginPath();
-      ctx.arc(cv.width / 2, 435, 145, 0, Math.PI * 2);
+      ctx.arc(cv.width / 2, 420, 140, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.font = "170px sans-serif";
-      ctx.fillText(r.emoji, cv.width / 2, 495);
+      ctx.font = "164px sans-serif";
+      ctx.fillText(r.emoji, cv.width / 2, 478);
+
+      // 성향 일치도 배지
+      if (topPct) {
+        ctx.fillStyle = "#191919";
+        ctx.fillRect(cv.width / 2 - 145, 595, 290, 56);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "700 28px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
+        ctx.fillText("성향 일치도 " + topPct + "%", cv.width / 2, 632);
+      }
 
       // 유형명
       ctx.fillStyle = "#191919";
-      ctx.font = "800 84px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
-      ctx.fillText(r.name, cv.width / 2, 715);
+      ctx.font = "800 80px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
+      ctx.fillText(r.name, cv.width / 2, 755);
 
       // 한 줄 설명
       ctx.fillStyle = "#59595E";
-      ctx.font = "600 42px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
-      ctx.fillText(r.tagline, cv.width / 2, 795);
+      ctx.font = "600 40px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
+      ctx.fillText(r.tagline, cv.width / 2, 835);
 
       // 키워드
       var kwText = r.keywords.map(function (k) { return "#" + k; }).join("   ");
       ctx.fillStyle = "#E85D3F";
-      ctx.font = "700 36px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
-      ctx.fillText(kwText, cv.width / 2, 915);
+      ctx.font = "700 35px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
+      ctx.fillText(kwText, cv.width / 2, 945);
 
       // 하단 구분선 및 브랜드 푸터
       ctx.strokeStyle = "#E6E6E1";
