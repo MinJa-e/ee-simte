@@ -251,6 +251,26 @@
     match.appendChild(el("p", "match-label", "잘 맞는 조합"));
     match.appendChild(el("p", "match-text", esc(r.bestMatch)));
     card.appendChild(match);
+
+    // 친구 공유 링크(?r=...)로 들어온 경우 케미 비교 카드 표시
+    var friendKey = getSharedTypeKey();
+    if (friendKey && test.types[friendKey]) {
+      var fr = test.types[friendKey];
+      var cmp = el("div", "compare-box");
+      var verdict = "";
+      if (friendKey === bestKey) {
+        verdict = "소름 돋는 같은 유형! 말 안 해도 통하는 찰떡 공감 조합이에요.";
+      } else if (r.bestMatch && r.bestMatch.indexOf(fr.name) !== -1) {
+        verdict = "최고의 환상 궁합! 서로의 빈틈을 가장 완벽하게 채워 주는 조합이에요.";
+      } else {
+        verdict = "서로 다른 매력의 조합! 같이 있으면 새로운 시야와 재미가 생겨요.";
+      }
+      cmp.appendChild(el("p", "compare-label", "친구와의 케미 비교"));
+      cmp.appendChild(el("p", "compare-pair", fr.emoji + " " + esc(fr.name) + "  ×  " + r.emoji + " " + esc(r.name)));
+      cmp.appendChild(el("p", "compare-text", verdict));
+      card.appendChild(cmp);
+    }
+
     root.appendChild(card);
 
     var canvasWrap = el("div", "canvas-wrap");
