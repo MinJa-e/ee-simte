@@ -260,29 +260,7 @@
     details.appendChild(tList);
     root.appendChild(details);
 
-    // 다른 테스트 추천
-    var otherIds = Object.keys(allTests).filter(function (id) { return id !== testId; });
-    if (otherIds.length > 0) {
-      var more = el("section", "more-tests");
-      more.appendChild(el("p", "section-label", "다른 테스트도 이어서 해보기"));
-      var grid = el("div", "test-grid");
-      otherIds.forEach(function (id) {
-        var t = allTests[id];
-        var a = el("a", "test-card");
-        a.href = t.file || (id + ".html");
-        a.appendChild(el("div", "t-emoji", t.emoji));
-        var info = el("div", "t-body");
-        info.appendChild(el("div", "t-title", esc(t.title)));
-        info.appendChild(el("div", "t-sub", esc(t.shortDesc || t.subtitle)));
-        a.appendChild(info);
-        a.appendChild(el("span", "t-arrow", "→"));
-        grid.appendChild(a);
-      });
-      more.appendChild(grid);
-      root.appendChild(more);
-    }
-
-    // (1) 유형 맞춤 쿠팡 파트너스 검색 위젯
+    // (1) 유형 맞춤 쿠팡 파트너스 검색 위젯 (결과 직후 자연스러운 전환 위치)
     var cp = el("div", "coupang-box");
     var hintTitle = r.itemHint
       ? (esc(r.name) + " 추천 · " + esc(r.itemHint))
@@ -313,6 +291,37 @@
     gb.appendChild(el("span", "cp-banner-pill", "보러가기 →"));
     root.appendChild(gb);
     root.appendChild(el("p", "ad-disclosure", "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."));
+
+    // 다른 테스트 스마트 추천 (미참여 테스트 우선 최대 3개)
+    var doneList = [];
+    try { doneList = JSON.parse(localStorage.getItem("eesimte_done") || "[]"); } catch (e) {}
+    var otherIds = Object.keys(allTests).filter(function (id) { return id !== testId; });
+    var undone = otherIds.filter(function (id) { return doneList.indexOf(id) === -1; });
+    var doneOthers = otherIds.filter(function (id) { return doneList.indexOf(id) !== -1; });
+    var picks = undone.concat(doneOthers).slice(0, 3);
+
+    if (picks.length > 0) {
+      var more = el("section", "more-tests");
+      more.appendChild(el("p", "section-label", "다음에 해볼 추천 테스트"));
+      var grid = el("div", "test-grid");
+      picks.forEach(function (id) {
+        var t = allTests[id];
+        var a = el("a", "test-card");
+        a.href = t.file || (id + ".html");
+        a.appendChild(el("div", "t-emoji", t.emoji));
+        var info = el("div", "t-body");
+        info.appendChild(el("div", "t-title", esc(t.title)));
+        info.appendChild(el("div", "t-sub", esc(t.shortDesc || t.subtitle)));
+        a.appendChild(info);
+        a.appendChild(el("span", "t-arrow", "→"));
+        grid.appendChild(a);
+      });
+      more.appendChild(grid);
+      var allLink = el("a", "btn btn-secondary btn-link", "전체 " + Object.keys(allTests).length + "개 테스트 모두 보기");
+      allLink.href = "index.html";
+      more.appendChild(allLink);
+      root.appendChild(more);
+    }
 
     // (3) 다이나믹 배너 (식품 카테고리 베스트 캐러셀)
     var dyn = el("div", "cp-dynamic");

@@ -142,6 +142,15 @@ header.site-header {
 .btn-secondary:hover { border-color: var(--ink); background: var(--surface-subtle); }
 .btn-ghost { background: transparent; color: var(--ink-muted); font-weight: 600; font-size: 14px; }
 .btn-ghost:hover { color: var(--ink); }
+.btn-link { text-align: center; text-decoration: none; }
+
+.test-guide {
+  margin-top: 28px; padding: 18px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius); word-break: keep-all;
+}
+.test-guide h2 { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.test-guide p { font-size: 13px; color: var(--ink-secondary); line-height: 1.65; margin-bottom: 8px; }
+.test-guide p:last-child { margin-bottom: 0; }
 
 /* 질문 진행 화면 */
 .progress-wrap { height: 4px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
