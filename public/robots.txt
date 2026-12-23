@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://minja-e.github.io/ee-simte/sitemap.xml
