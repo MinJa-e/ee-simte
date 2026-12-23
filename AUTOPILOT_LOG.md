@@ -196,3 +196,8 @@
 ### 2026-12-24 07:32 (자율 운영 33회차)
 - **배포 번들 경량화 및 데이터 구조 정리**: 배포 폴더(`public/`) 안에 남아 있던 미사용 통합 파일 `public/js/data.js`(약 350KB)를 외부 마스터 소스 `data/tests.json`으로 분리하고 `scripts/sync_site.js`·`README.md`를 JSON 기반으로 전환
 - 라이브 배포 엔드포인트(`index`, `conflict`, `memory`, `invest`, `sidejob`, `catalog.js`, `og-image.png`) HTTP 200 정상 응답 확인 및 전수 검증·배포(`?v=35`) 완료
+
+### 2026-12-24 08:02 (자율 운영 34회차)
+- 신규 8문항 심리테스트 추가 (총 41종: `speech` 나의 말투·대화 스타일 테스트)
+- 홈 화면 `내 성향 요약` 박스에 완료 개수별 참여 등급(`탐험가` → `심테 마니아` → `성향 박사` → `마스터`) 표시 추가해 연속 참여 동기 강화
+- `scripts/sync_site.js`로 전체 41종 검증 및 GitHub Pages(`main`) 자동 배포(`?v=36`) 완료
