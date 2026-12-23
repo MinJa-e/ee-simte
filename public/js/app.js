@@ -572,7 +572,7 @@
 
   function shareLink(btn, r, bestKey) {
     var shareUrl = location.origin + location.pathname + (bestKey ? ("?r=" + encodeURIComponent(bestKey)) : "");
-    var shareText = "나의 유형은 [" + r.name + "]! 너는 어떤 유형일까?";
+    var shareText = "[" + test.title + "] 나의 유형은 " + r.emoji + " " + r.name + "! 너는 어떤 유형일까? 케미 비교해 봐";
     var copyFull = shareText + "\n" + shareUrl;
     var payload = {
       title: "이이심테 — " + test.title,
