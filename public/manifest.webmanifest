@@ -1,0 +1,16 @@
+{
+  "name": "이이심테 — 1분 무료 심리테스트",
+  "short_name": "이이심테",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f7f5",
+  "theme_color": "#191919",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
