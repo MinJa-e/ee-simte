@@ -360,6 +360,34 @@
       ? (esc(r.name) + " 추천 · " + esc(r.itemHint))
       : "결과에 어울리는 상품 찾아보기";
     cp.appendChild(el("p", "coupang-title", hintTitle));
+    if (r.itemHint) {
+      var rawHint = r.itemHint.replace(/아이템\s*$/, "").trim();
+      var phraseIdx = rawHint.search(/(주는|돕는|어울리는|좋은|위한|지켜 주는|채워 주는|높여 주는|잡아 주는|만들어 주는|남겨 주는|유지해 주는|완성해 주는)\s+/);
+      if (phraseIdx !== -1) {
+        rawHint = rawHint.slice(phraseIdx).replace(/^(주는|돕는|어울리는|좋은|위한|지켜 주는|채워 주는|높여 주는|잡아 주는|만들어 주는|남겨 주는|유지해 주는|완성해 주는)\s+/, "");
+      }
+      var chipList = rawHint.split("·").map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 3);
+      if (chipList.length > 0) {
+        var chipRow = el("div", "cp-chips");
+        chipList.forEach(function (kw) {
+          var b = el("button", "cp-chip", "🔍 " + esc(kw));
+          b.type = "button";
+          b.addEventListener("click", function () {
+            copyText(kw, function () {
+              var orig = "🔍 " + kw;
+              b.textContent = "✓ 복사됨 · 아래 검색창에 붙여넣기";
+              b.classList.add("is-copied");
+              setTimeout(function () {
+                b.textContent = orig;
+                b.classList.remove("is-copied");
+              }, 1600);
+            });
+          });
+          chipRow.appendChild(b);
+        });
+        cp.appendChild(chipRow);
+      }
+    }
     var cfr = document.createElement("iframe");
     cfr.src = "https://coupa.ng/crvjyG";
     cfr.width = "100%";
@@ -577,6 +605,18 @@
       return ok;
     } catch (e) {
       return false;
+    }
+  }
+
+  function copyText(text, onDone) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        if (onDone) onDone();
+      }, function () {
+        if (fallbackCopy(text) && onDone) onDone();
+      });
+    } else if (fallbackCopy(text) && onDone) {
+      onDone();
     }
   }
 
