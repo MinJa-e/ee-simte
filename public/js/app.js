@@ -361,11 +361,8 @@
       : "결과에 어울리는 상품 찾아보기";
     cp.appendChild(el("p", "coupang-title", hintTitle));
     if (r.itemHint) {
-      var rawHint = r.itemHint.replace(/아이템\s*$/, "").trim();
-      var phraseIdx = rawHint.search(/(주는|돕는|어울리는|좋은|위한|지켜 주는|채워 주는|높여 주는|잡아 주는|만들어 주는|남겨 주는|유지해 주는|완성해 주는)\s+/);
-      if (phraseIdx !== -1) {
-        rawHint = rawHint.slice(phraseIdx).replace(/^(주는|돕는|어울리는|좋은|위한|지켜 주는|채워 주는|높여 주는|잡아 주는|만들어 주는|남겨 주는|유지해 주는|완성해 주는)\s+/, "");
-      }
+      var stripRe = /^.*(?:주는|돕는|어울리는|좋은|위한|있는|없는|책임지는|검증된|즐기는|내는|살아나는|만드는|바꾸는|완성하는|맞는|시작하는|응원하는|끌어올리는|높이는|지키는|잡는|남기는|채우는|챙기는|관리하는|보관하는|먹는)\s+/;
+      var rawHint = r.itemHint.replace(/아이템\s*$/, "").trim().replace(stripRe, "");
       var chipList = rawHint.split("·").map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 3);
       if (chipList.length > 0) {
         var chipRow = el("div", "cp-chips");
