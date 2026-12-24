@@ -248,7 +248,7 @@
   4) 나의 돈 성향 테스트 (`https://minja-e.github.io/ee-simte/money.html`)
   5) 나의 OTT·영화 감상 유형 테스트 (`https://minja-e.github.io/ee-simte/movie.html`)
   테스트를 마치면 결과 카드 이미지로 저장할 수 있고, 친구에게 링크를 보내면 두 사람의 케미 비교 카드도 자동으로 나와서 단톡방에서 같이 해보기 딱 좋습니다!
-  전체 45종 보러가기 👉 `https://minja-e.github.io/ee-simte/`
+  전체 46종 보러가기 👉 `https://minja-e.github.io/ee-simte/`
 
 ### [초안 2] 직장인·대학생 공감 100% 무료 성향 테스트 TOP 5 (재테크·부업·데스크테리어)
 - **추천 제목**: `직장인·대학생이 쉬는 시간에 하기 좋은 무료 심리테스트 TOP 5 (재테크·부업·직장 생존력)`
@@ -265,3 +265,15 @@
 ### [신규 공유 문구] 나의 데이트 스타일·약속 유형 테스트
 - **카톡·인스타 스토리용**:
   `💐 우리 데이트 스타일 진짜 잘 맞을까? 완벽 코스 플래너형 vs 감성 핫플 탐험형 vs 포근한 집콕 힐링형 vs 즉흥 발길 닿는형! 8문항으로 확인하고 나랑 케미 비교해 봐 👉 https://minja-e.github.io/ee-simte/date.html`
+
+### [초안 3] 연인·썸남썸녀·친구와 케미 비교하기 좋은 연애 심리테스트 TOP 5
+- **추천 제목**: `썸탈 때·연애할 때 꼭 해봐야 할 무료 심리테스트 TOP 5 (플러팅·데이트·화해·카톡 유형)`
+- **추천 태그**: `#연애심리테스트 #썸테스트 #플러팅테스트 #데이트테스트 #커플테스트 #이이심테`
+- **본문 초안**:
+  썸 타는 사이나 연인끼리 서로 링크를 공유해서 케미 비교해 보기 좋은 1분 무료 테스트 5종을 모아봤습니다.
+  1) 나의 썸·플러팅 유형 테스트 (`https://minja-e.github.io/ee-simte/flirt.html`)
+  2) 나의 데이트 스타일·약속 유형 테스트 (`https://minja-e.github.io/ee-simte/date.html`)
+  3) 싸웠을 때 나의 화해 유형 테스트 (`https://minja-e.github.io/ee-simte/conflict.html`)
+  4) 카톡 답장 스타일 테스트 (`https://minja-e.github.io/ee-simte/kakao.html`)
+  5) 나의 연애 스타일 테스트 (`https://minja-e.github.io/ee-simte/love.html`)
+  공유 버튼으로 링크를 보내면 상대가 완료했을 때 두 사람의 케미 비교 카드가 자동으로 떠서 훨씬 재밌어요!
