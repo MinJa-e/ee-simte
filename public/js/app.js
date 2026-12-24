@@ -386,12 +386,22 @@
     root.appendChild(gb);
     root.appendChild(el("p", "ad-disclosure", "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."));
 
-    // 다른 테스트 스마트 추천 (미참여 테스트 우선 최대 3개)
+    // 다른 테스트 스마트 추천 (미참여 테스트 무작위 셔플 우선 최대 3개)
+    function shuffleIds(arr) {
+      var copy = arr.slice();
+      for (var i = copy.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
     var doneList = [];
     try { doneList = JSON.parse(localStorage.getItem("eesimte_done") || "[]"); } catch (e) {}
     var otherIds = Object.keys(catalog).filter(function (id) { return id !== testId; });
-    var undone = otherIds.filter(function (id) { return doneList.indexOf(id) === -1; });
-    var doneOthers = otherIds.filter(function (id) { return doneList.indexOf(id) !== -1; });
+    var undone = shuffleIds(otherIds.filter(function (id) { return doneList.indexOf(id) === -1; }));
+    var doneOthers = shuffleIds(otherIds.filter(function (id) { return doneList.indexOf(id) !== -1; }));
     var picks = undone.concat(doneOthers).slice(0, 3);
 
     if (picks.length > 0) {
