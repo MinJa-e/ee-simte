@@ -248,7 +248,7 @@
   4) 나의 돈 성향 테스트 (`https://minja-e.github.io/ee-simte/money.html`)
   5) 나의 OTT·영화 감상 유형 테스트 (`https://minja-e.github.io/ee-simte/movie.html`)
   테스트를 마치면 결과 카드 이미지로 저장할 수 있고, 친구에게 링크를 보내면 두 사람의 케미 비교 카드도 자동으로 나와서 단톡방에서 같이 해보기 딱 좋습니다!
-  전체 42종 보러가기 👉 `https://minja-e.github.io/ee-simte/`
+  전체 43종 보러가기 👉 `https://minja-e.github.io/ee-simte/`
 
 ### [초안 2] 직장인·대학생 공감 100% 무료 성향 테스트 TOP 5 (재테크·부업·데스크테리어)
 - **추천 제목**: `직장인·대학생이 쉬는 시간에 하기 좋은 무료 심리테스트 TOP 5 (재테크·부업·직장 생존력)`
@@ -261,3 +261,7 @@
   4) 직장 생존력 테스트 (`https://minja-e.github.io/ee-simte/work.html`)
   5) 팀플·협업에서의 내 포지션 테스트 (`https://minja-e.github.io/ee-simte/teamplay.html`)
   전부 8문항이라 1분이면 끝나고 결과 카드 이미지로 저장해서 팀원이나 친구들과 비교해 보기 딱 좋습니다!
+
+### [신규 공유 문구] 나의 데이트 스타일·약속 유형 테스트
+- **카톡·인스타 스토리용**:
+  `💐 우리 데이트 스타일 진짜 잘 맞을까? 완벽 코스 플래너형 vs 감성 핫플 탐험형 vs 포근한 집콕 힐링형 vs 즉흥 발길 닿는형! 8문항으로 확인하고 나랑 케미 비교해 봐 👉 https://minja-e.github.io/ee-simte/date.html`
