@@ -248,7 +248,7 @@
   4) 나의 돈 성향 테스트 (`https://minja-e.github.io/ee-simte/money.html`)
   5) 나의 OTT·영화 감상 유형 테스트 (`https://minja-e.github.io/ee-simte/movie.html`)
   테스트를 마치면 결과 카드 이미지로 저장할 수 있고, 친구에게 링크를 보내면 두 사람의 케미 비교 카드도 자동으로 나와서 단톡방에서 같이 해보기 딱 좋습니다!
-  전체 66종 보러가기 👉 `https://minja-e.github.io/ee-simte/`
+  전체 67종 보러가기 👉 `https://minja-e.github.io/ee-simte/`
 
 ### [초안 2] 직장인·대학생 공감 100% 무료 성향 테스트 TOP 5 (재테크·부업·데스크테리어)
 - **추천 제목**: `직장인·대학생이 쉬는 시간에 하기 좋은 무료 심리테스트 TOP 5 (재테크·부업·직장 생존력)`
