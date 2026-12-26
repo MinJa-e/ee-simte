@@ -381,6 +381,7 @@
       var rawHint = r.itemHint.replace(/아이템\s*$/, "").trim().replace(stripRe, "");
       var chipList = rawHint.split("·").map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 3);
       if (chipList.length > 0) {
+        cp.appendChild(el("p", "cp-chip-guide", "추천 키워드를 누르면 복사돼요 · 아래 검색창에 바로 붙여넣어 보세요"));
         var chipRow = el("div", "cp-chips");
         chipList.forEach(function (kw) {
           var b = el("button", "cp-chip", "🔍 " + esc(kw));

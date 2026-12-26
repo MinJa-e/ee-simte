@@ -386,6 +386,9 @@ header.site-header {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
   padding: 20px; margin-top: 24px;
 }
+.cp-chip-guide {
+  font-size: 11.5px; color: var(--ink-muted); margin: -4px 0 8px;
+}
 .cp-chips {
   display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px;
 }
