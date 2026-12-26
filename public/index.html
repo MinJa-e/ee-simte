@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="이이심테 — 1분 만에 끝내는 무료 심리테스트">
 <meta name="twitter:description" content="로그인 없이 1분 만에 알아보는 나의 성향. 결과 이미지 카드까지 무료 제공.">
 <meta name="twitter:image" content="https://minja-e.github.io/ee-simte/og-image.png">
-<link rel="stylesheet" href="css/style.css?v=84">
+<link rel="stylesheet" href="css/style.css?v=85">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -979,7 +979,7 @@
     var pChips = document.getElementById("my-profile-chips");
     var copyBtn = document.getElementById("copy-profile-btn");
     if (pBox && pChips) {
-      var rank = savedItems.length >= 20 ? "마스터" : (savedItems.length >= 10 ? "성향 박사" : (savedItems.length >= 5 ? "심테 마니아" : "탐험가"));
+      var rank = savedItems.length >= 50 ? "그랜드 마스터" : (savedItems.length >= 20 ? "마스터" : (savedItems.length >= 10 ? "성향 박사" : (savedItems.length >= 5 ? "심테 마니아" : "탐험가")));
       pTitle.textContent = "내 성향 요약 · " + rank + " (" + savedItems.length + "종)";
       savedItems.forEach(function (item) {
         var chip = document.createElement("a");
@@ -1048,10 +1048,11 @@
     }
   }
 
-  var HOT_IDS = ["groupchat", "tax", "career", "affection", "color", "ideal", "ai", "scent", "date", "invest", "sidejob", "desk", "vitamin", "love"];
+  var HOT_IDS = ["ego", "salary", "couple", "gadget", "insurance", "groupchat", "tax", "career", "affection", "ai", "scent", "invest", "sidejob", "desk", "vitamin", "love"];
   var showMoreBtn = document.getElementById("show-more-btn");
-  var expandedAll = false;
   var INITIAL_LIMIT = 8;
+  var STEP_LIMIT = 16;
+  var visibleLimit = INITIAL_LIMIT;
 
   // 카테고리별 개수 자동 표기
   var catCounts = { life: 0, work: 0, love: 0 };
@@ -1068,7 +1069,7 @@
 
   function applyFilter() {
     var q = (searchInput ? searchInput.value : "").trim().toLowerCase();
-    var useLimit = (activeCat === "all" && !q && !expandedAll);
+    var useLimit = (activeCat === "all" && !q);
     var matchedCount = 0;
     cards.forEach(function (c) {
       var id = c.getAttribute("data-id");
@@ -1081,7 +1082,7 @@
       var matchQuery = !q || text.indexOf(q) !== -1;
       var matched = matchCat && matchQuery;
       if (matched) matchedCount += 1;
-      var show = matched && (!useLimit || matchedCount <= INITIAL_LIMIT);
+      var show = matched && (!useLimit || matchedCount <= visibleLimit);
       c.classList.toggle("is-hidden", !show);
     });
     if (emptyMsg) emptyMsg.classList.toggle("is-visible", matchedCount === 0);
@@ -1095,9 +1096,11 @@
       }
     }
     if (showMoreBtn) {
-      if (useLimit && matchedCount > INITIAL_LIMIT) {
+      if (useLimit && matchedCount > visibleLimit) {
+        var remain = matchedCount - visibleLimit;
+        var nextBatch = Math.min(STEP_LIMIT, remain);
         showMoreBtn.style.display = "block";
-        showMoreBtn.textContent = "나머지 " + (matchedCount - INITIAL_LIMIT) + "개 테스트 더 보기";
+        showMoreBtn.textContent = "테스트 " + nextBatch + "개 더 보기 (남은 " + remain + "개)";
       } else {
         showMoreBtn.style.display = "none";
       }
@@ -1106,7 +1109,7 @@
 
   if (showMoreBtn) {
     showMoreBtn.addEventListener("click", function () {
-      expandedAll = true;
+      visibleLimit += STEP_LIMIT;
       applyFilter();
     });
   }
