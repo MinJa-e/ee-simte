@@ -23,6 +23,8 @@ for (const id of ids) {
   for (const k of t.typeOrder) {
     const tp = t.types[k];
     if (!tp || tp.desc.length < 190 || !tp.itemHint) errors.push(id + '.' + k + ': invalid');
+    if (typeof tp.bestMatch !== 'string' || !tp.bestMatch.trim()) errors.push(id + '.' + k + ': bestMatch must be string');
+    if (!Array.isArray(tp.keywords) || tp.keywords.some(w => String(w).startsWith('#'))) errors.push(id + '.' + k + ': keywords must not start with #');
   }
   t.questions.forEach((q, i) => {
     if (q.options.length !== 4) errors.push(id + ' Q' + (i + 1));
