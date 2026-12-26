@@ -1,6 +1,6 @@
 # 이이심테 (ee-simte)
 
-심심할 때 1분 만에 끝내는 무료 심리테스트 웹 플랫폼(현재 **100종 · 400개 유형**, 전체 8문항 기준).
+심심할 때 1분 만에 끝내는 무료 심리테스트 웹 플랫폼(현재 **110종 · 440개 유형**, 전체 8문항 기준).
 GitHub Pages 자동 배포 + 쿠팡 파트너스 연동 + 구글 애드센스 확장 구조.
 
 - 라이브 주소: `https://minja-e.github.io/ee-simte/`
@@ -14,7 +14,7 @@ GitHub Pages 자동 배포 + 쿠팡 파트너스 연동 + 구글 애드센스 �
 
 ## 폴더 구조
 - `public/index.html` — 홈 화면 (검색·필터·FAQ·구조화 데이터)
-- `public/<id>.html` — 개별 심리테스트 페이지 (100종)
+- `public/<id>.html` — 개별 심리테스트 페이지 (110종)
 - `public/js/app.js` — 테스트 진행·결과·공유·케미 비교 로직
 - `public/js/catalog.js`, `public/js/tests/<id>.js` — 페이지별 분할 데이터
 - `data/tests.json` — 마스터 테스트 데이터 (배포 번들 외부 관리)
