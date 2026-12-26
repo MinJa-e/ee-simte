@@ -331,8 +331,24 @@
     var share = el("button", "btn btn-secondary", "친구에게 테스트 공유하기");
     share.type = "button";
     share.addEventListener("click", function () { shareLink(share, r, bestKey); });
+    var copySummary = el("button", "btn btn-ghost", "결과 요약 텍스트 복사");
+    copySummary.type = "button";
+    copySummary.addEventListener("click", function () {
+      var shareUrl = location.origin + location.pathname + (bestKey ? ("?r=" + encodeURIComponent(bestKey)) : "");
+      var kwLine = (r.keywords || []).map(function (k) { return "#" + k; }).join(" ");
+      var summaryTxt = "[이이심테] " + test.title + "\n" +
+        "내 결과: " + r.emoji + " " + r.name + (topPct ? " (일치도 " + topPct + "%)" : "") + "\n" +
+        (kwLine ? kwLine + "\n" : "") +
+        "케미 비교해 보기 👉 " + shareUrl;
+      copyText(summaryTxt, function () {
+        var orig = copySummary.textContent;
+        copySummary.textContent = "결과 요약을 복사했어요";
+        setTimeout(function () { copySummary.textContent = orig; }, 2000);
+      });
+    });
     btns.appendChild(save);
     btns.appendChild(share);
+    btns.appendChild(copySummary);
     root.appendChild(btns);
 
     // 전체 유형 둘러보기 아코디언
@@ -431,7 +447,11 @@
 
     if (picks.length > 0) {
       var more = el("section", "more-tests");
-      more.appendChild(el("p", "section-label", "다음에 해볼 추천 테스트"));
+      var totalCatalog = Object.keys(catalog).length;
+      var moreTitle = doneList.length > 0
+        ? ("다음에 해볼 추천 테스트 · " + doneList.length + " / " + totalCatalog + " 완료")
+        : "다음에 해볼 추천 테스트";
+      more.appendChild(el("p", "section-label", moreTitle));
       var grid = el("div", "test-grid");
       picks.forEach(function (id) {
         var t = catalog[id];
