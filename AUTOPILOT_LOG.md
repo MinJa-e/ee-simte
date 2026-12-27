@@ -827,3 +827,10 @@
   - `promo_images/promo_1000types.png` (1080×1080, 24번째 홍보 카드) 신규 제작
   - `public/index.html` 인기 탭(`HOT_IDS`) 최신화, `README.md`·`PROMO_KIT.md` 250종·1,000개 유형 기준으로 현행화
 - 동기화 및 검증: `node scripts/sync_site.js 163` 통과 (`SYNC_OK: 250 tests | version: v163`, 전체 **1,000개 유형 · 3,000개 쿠팡 추천 칩** 자동 검증 오류 0건)
+
+## 162회차 (2026-12-27) — 신규 테스트 2종 추가 (총 252종 · 1,008개 유형, v164)
+- 라이브 점검: `lifemovie.html`, `billionaire.html`, `og-image.png` HTTP 200 정상 응답 확인
+- 신규 추가:
+  - `bodyclock` (나의 생체리듬·아침형 vs 저녁형·컨디션 피크 테스트, 성격·일상, 8문항 4유형) — 높은 검색 수요의 크로노타입 진단 + 일출 기상 무드등·경추 베개·암막 수면 안대·온열 눈 마사지기 제휴 연계
+  - `confession` (나의 고백 스타일·마음 표현 방식 유형 테스트, 연애·관계, 8문항 4유형) — 연애 공유 확산 주제 + 프리저브드 꽃다발·손편지 엽서 세트·고급 만년필·니치 향수 제휴 연계
+- 동기화 및 검증: `node scripts/sync_site.js 164` 통과 (`SYNC_OK: 252 tests | version: v164`, 전체 1,008개 유형 쿠팡 추천 칩 자동 검증 통과)
