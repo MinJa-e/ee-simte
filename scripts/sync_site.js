@@ -5,7 +5,11 @@ const vm = require('vm');
 const path = require('path');
 
 const version = process.argv[2] || '35';
-new vm.Script(fs.readFileSync('public/js/app.js', 'utf8'));
+const appJsSource = fs.readFileSync('public/js/app.js', 'utf8');
+new vm.Script(appJsSource);
+const stripMatch = appJsSource.match(/var stripRe = (\/.*\/);/);
+if (!stripMatch) { console.error('stripRe not found in public/js/app.js'); process.exit(1); }
+const stripRe = eval(stripMatch[1]);
 
 const tests = JSON.parse(fs.readFileSync('data/tests.json', 'utf8'));
 const ids = Object.keys(tests);
@@ -25,6 +29,11 @@ for (const id of ids) {
     if (!tp || tp.desc.length < 190 || !tp.itemHint) errors.push(id + '.' + k + ': invalid');
     if (typeof tp.bestMatch !== 'string' || !tp.bestMatch.trim()) errors.push(id + '.' + k + ': bestMatch must be string');
     if (!Array.isArray(tp.keywords) || tp.keywords.some(w => String(w).startsWith('#'))) errors.push(id + '.' + k + ': keywords must not start with #');
+    if (tp && tp.itemHint) {
+      const chips = tp.itemHint.replace(stripRe, '').split(/\s*[·,]\s*/).map(s => s.trim()).filter(Boolean);
+      const chipsOk = chips.length >= 2 && chips.length <= 4 && chips.every(c => c.length >= 2 && c.length <= 28 && !/(돕는|완성하는|위한|주는|유용한)/.test(c));
+      if (!chipsOk) errors.push(id + '.' + k + ': invalid Coupang chips -> ' + chips.join(' | '));
+    }
   }
   t.questions.forEach((q, i) => {
     if (q.options.length !== 4) errors.push(id + ' Q' + (i + 1));

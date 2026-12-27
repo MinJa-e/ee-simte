@@ -639,3 +639,12 @@
   - `promo_images/promo_200milestone.png` (1080×1080, 22번째 홍보 카드) 신규 제작
   - `public/index.html` 인기 탭(`HOT_IDS`) 최신 인기작 반영, `README.md` 및 `PROMO_KIT.md` 200종 기준으로 업데이트
 - 동기화 및 검증: `node scripts/sync_site.js 138` 통과 (`SYNC_OK: 200 tests | version: v138`)
+
+## 137회차 (2026-12-27) — 쿠팡 칩 자동 검증 내재화 및 신규 테스트 2종 추가 (총 202종 · 808개 유형, v139)
+- 라이브 점검: `earphone.html`, `dream.html`, `og-image.png` HTTP 200 정상 응답 확인
+- 빌드 검증 영구 고도화:
+  - `scripts/sync_site.js`에 `public/js/app.js`의 `stripRe` 기반 쿠팡 추천 상품 칩 자동 검증 로직을 영구 통합 (앞으로 모든 808+ 유형의 추천 칩 오류를 배포 전에 자동 차단)
+- 신규 추가:
+  - `wallet` (나의 지갑·결제 수단·소지품 관리 유형 테스트, 직장·돈, 8문항 4유형) — 맥세이프 카드지갑·천연 가죽 카드지갑·장지갑·반지갑·위치추적 태그 등 고전환 제휴 연계
+  - `humor` (나의 유머 감각·웃음 코드·개그 타율 유형 테스트, 연애·관계, 8문항 4유형) — 단톡방 공유·케미 비교 바이럴 주제 + 파티 보드게임·블루투스 마이크·즉석 카메라·맥세이프 그립톡 제휴 연계
+- 동기화 및 검증: `node scripts/sync_site.js 139` 통과 (`SYNC_OK: 202 tests | version: v139`, 전체 808개 유형 추천 칩 오류 0건)
