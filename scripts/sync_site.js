@@ -31,7 +31,7 @@ for (const id of ids) {
     if (!Array.isArray(tp.keywords) || tp.keywords.some(w => String(w).startsWith('#'))) errors.push(id + '.' + k + ': keywords must not start with #');
     if (tp && tp.itemHint) {
       const chips = tp.itemHint.replace(stripRe, '').split(/\s*[·,]\s*/).map(s => s.trim()).filter(Boolean);
-      const chipsOk = chips.length >= 2 && chips.length <= 4 && chips.every(c => c.length >= 2 && c.length <= 28 && !/(돕는|완성하는|위한|주는|유용한)/.test(c));
+      const chipsOk = chips.length >= 2 && chips.length <= 4 && chips.every(c => c.length >= 2 && c.length <= 28 && !/(돕는|완성하는|위한|주는|유용한|전하는|다독이는|날리는|나누는|지키는|채우는|만드는|높이는|살리는|키우는|줄이는)/.test(c));
       if (!chipsOk) errors.push(id + '.' + k + ': invalid Coupang chips -> ' + chips.join(' | '));
     }
   }
