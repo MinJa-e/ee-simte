@@ -1036,3 +1036,11 @@
   - `promo_images/promo_300milestone.png` (1080×1080, 25번째 홍보 카드) 신규 생성
   - `public/index.html` 인기 탭(`HOT_IDS`)에 `futureme`, `bucketlist` 반영 및 `README.md`, `PROMO_KIT.md` 300종 · 1,200개 유형 기준으로 최신화
 - 동기화 및 검증: `node scripts/sync_site.js 188` 통과 (`SYNC_OK: 300 tests | version: v188`, 전체 1,200개 유형 쿠팡 추천 칩 강화 검증 통과)
+
+
+## 187회차 (2026-12-28) — 신규 테스트 2종 추가 (총 302종 · 1,208개 유형, v189)
+- 라이브 점검: `bucketlist.html`, `futureme.html`, `og-image.png` HTTP 200 정상 응답 확인
+- 신규 추가:
+  - `timeofday` (하루 중 나와 가장 닮은 시간대 성격 테스트 — 새벽·정오·노을·자정, 성격·일상, 8문항 4유형) — 감성 아키타입 공유 주제 + 일출 기상 무드등·시트러스 아로마 디퓨저·선셋 프로젝터 무드등·우주 별빛 무드등 제휴 연계
+  - `listening` (나의 경청력·사람들이 속마음을 털어놓는 이유 테스트, 연애·관계, 8문항 4유형) — 친구·연인 공감 공유 주제 + 경청의 기술 도서·질문의 힘 도서·심리 치유 에세이·커플 친구 대화 카드 제휴 연계
+- 동기화 및 검증: `node scripts/sync_site.js 189` 통과 (`SYNC_OK: 302 tests | version: v189`, 전체 1,208개 유형 쿠팡 추천 칩 강화 검증 통과)
