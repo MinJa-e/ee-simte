@@ -19,7 +19,24 @@
 
 ## 2. 소셜 미디어·커뮤니티 바로 쓰기 홍보 문구
 
-(바로 올려서 쓸 수 있는 정사각형 1080×1080 홍보 이미지 27종이 `promo_images/` 폴더에 준비되어 있습니다.)
+(바로 올려서 쓸 수 있는 정사각형 1080×1080 홍보 이미지 28종이 `promo_images/` 폴더에 준비되어 있습니다.)
+
+### 🌟 이이심테 450종 · 1,800개 유형 달성 기념 대표 추천 (`promo_450milestone.png`)
+> ✨ **다시 태어난다면? 나의 인생 2회차 시나리오 테스트**
+> 자유 탐험가형 vs 글로벌 CEO 정복가형 vs 예술·감성 창작자형 vs 소도시 힐링 은둔자형!
+> 👉 https://minja-e.github.io/ee-simte/secondlife.html
+
+> 🧭 **내 인생을 움직이는 핵심 가치관 유형 테스트**
+> 자유 주도형 vs 성장 성취형 vs 사랑 관계형 vs 안정 평온형!
+> 👉 https://minja-e.github.io/ee-simte/corevalue.html
+
+> 💰 **내 인생 첫 1억·종잣돈 모으기 전략 유형 테스트**
+> 초절약 적금 탱커형 vs 적립식 ETF 복리형 vs N잡·몸값 수입 확장형 vs 균형 포트폴리오형!
+> 👉 https://minja-e.github.io/ee-simte/moneygoal.html
+
+> 🎉 **금요일 오후 4시, 나의 불금 퇴근 카운트다운 유형 테스트**
+> 6시 칼퇴 질주형 vs 불금 약속형 vs 집콕 보상형 vs 깔끔 마무리형!
+> 👉 https://minja-e.github.io/ee-simte/friday.html
 
 ### 🎊 이이심테 400종 · 1,600개 유형 달성 기념 대표 추천 (`promo_400milestone.png`)
 > ☀️ **나를 진짜 행복하게 만드는 행복 버튼 유형 테스트**
