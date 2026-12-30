@@ -713,3 +713,11 @@
 - **카톡·인스타 스토리용**:
   `🎉 무료 심리테스트 500종 · 2,000개 유형 돌파! 내 인생 전성기·포텐 폭발 시기 테스트(초반질주 vs 대기만성 vs 위기반전 vs 꾸준우상향) 8문항 1분 진단 👉 https://minja-e.github.io/ee-simte/primeyear.html`
   `🧭 흔들릴 때 나를 지탱하는 인생 좌우명·모토 테스트도 함께 확인해 보세요 👉 https://minja-e.github.io/ee-simte/lifemotto.html`
+
+
+### [550종 · 2,200개 유형 돌파 기념 홍보 초안]
+- **카드뉴스 이미지**: `promo_images/promo_550milestone.png` (1080×1080, 30번째 홍보 카드)
+- **추천 제목**: `무료 심리테스트 550종 · 2,200개 유형 돌파! 지금 내 인생 챕터 & 커플 미래 테스트`
+- **인스타·스레드·커뮤니티 초안**:
+  `🎉 이이심테 무료 심리테스트 550종 · 2,200개 유형 돌파! 지금 내 인생은 프롤로그·성장기·클라이맥스·안정기 중 몇 장일까? 8문항 1분 진단 👉 https://minja-e.github.io/ee-simte/lifechapter.html`
+  `🏡 연인과 10년 뒤 우리 모습은? 세계여행 노마드 vs 포근 마이홈 vs 함께 성장 파트너 vs 영원한 베프 커플 테스트 👉 https://minja-e.github.io/ee-simte/couplefuture.html`
