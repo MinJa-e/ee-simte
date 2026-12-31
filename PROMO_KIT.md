@@ -721,3 +721,11 @@
 - **인스타·스레드·커뮤니티 초안**:
   `🎉 이이심테 무료 심리테스트 550종 · 2,200개 유형 돌파! 지금 내 인생은 프롤로그·성장기·클라이맥스·안정기 중 몇 장일까? 8문항 1분 진단 👉 https://minja-e.github.io/ee-simte/lifechapter.html`
   `🏡 연인과 10년 뒤 우리 모습은? 세계여행 노마드 vs 포근 마이홈 vs 함께 성장 파트너 vs 영원한 베프 커플 테스트 👉 https://minja-e.github.io/ee-simte/couplefuture.html`
+
+
+### [600종 · 2,400개 유형 돌파 기념 홍보 초안]
+- **카드뉴스 이미지**: `promo_images/promo_600milestone.png` (1080×1080, 31번째 홍보 카드)
+- **추천 제목**: `무료 심리테스트 600종 · 2,400개 유형 돌파! 내 인생 무기 & 커리어 일머리 테스트`
+- **인스타·스레드·커뮤니티 초안**:
+  `💎 이이심테 무료 심리테스트 600종 · 2,400개 유형 돌파! 위기와 기회 앞에서 나를 빛내는 진짜 인생 무기 1가지는? 8문항 1분 진단 👉 https://minja-e.github.io/ee-simte/lifepower.html`
+  `🏆 직장에서 나를 대체 불가능하게 만드는 일머리 유형은? 위기돌파 해결사 vs 시스템 설계자 vs 협업 허브 vs 게임체인저 👉 https://minja-e.github.io/ee-simte/careerpeak.html`
