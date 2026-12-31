@@ -729,3 +729,10 @@
 - **인스타·스레드·커뮤니티 초안**:
   `💎 이이심테 무료 심리테스트 600종 · 2,400개 유형 돌파! 위기와 기회 앞에서 나를 빛내는 진짜 인생 무기 1가지는? 8문항 1분 진단 👉 https://minja-e.github.io/ee-simte/lifepower.html`
   `🏆 직장에서 나를 대체 불가능하게 만드는 일머리 유형은? 위기돌파 해결사 vs 시스템 설계자 vs 협업 허브 vs 게임체인저 👉 https://minja-e.github.io/ee-simte/careerpeak.html`
+### [650종 · 2,600개 유형 돌파 기념 홍보 초안]
+- **카드뉴스 이미지**: `promo_images/promo_650milestone.png` (1080×1080, 32번째 홍보 카드)
+- **추천 제목**: `무료 심리테스트 650종 · 2,600개 유형 돌파! 내 인생 황금 밸런스 & 연애 속도 테스트`
+- **인스타·스레드·커뮤니티 초안**:
+  `⚖️ 이이심테 무료 심리테스트 650종 · 2,600개 유형 돌파! 일·관계·휴식·경험 중 지금 내 인생을 지탱하는 황금 밸런스 축은? 8문항 1분 진단 👉 https://minja-e.github.io/ee-simte/lifebalance.html`
+  `💓 내가 사랑에 빠지는 속도와 연애 호흡은? 첫눈에 불꽃 직진 vs 천천히 스며드는 온돌 vs 친구에서 연인 단짝 vs 확신 올인 정석 👉 https://minja-e.github.io/ee-simte/lovetempo.html`
+
