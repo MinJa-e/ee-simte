@@ -736,3 +736,10 @@
   `⚖️ 이이심테 무료 심리테스트 650종 · 2,600개 유형 돌파! 일·관계·휴식·경험 중 지금 내 인생을 지탱하는 황금 밸런스 축은? 8문항 1분 진단 👉 https://minja-e.github.io/ee-simte/lifebalance.html`
   `💓 내가 사랑에 빠지는 속도와 연애 호흡은? 첫눈에 불꽃 직진 vs 천천히 스며드는 온돌 vs 친구에서 연인 단짝 vs 확신 올인 정석 👉 https://minja-e.github.io/ee-simte/lovetempo.html`
 
+
+### [700종 · 2,800개 유형 돌파 기념 홍보 초안]
+- **카드뉴스 이미지**: `promo_images/promo_700milestone.png` (1080×1080, 33번째 홍보 카드)
+- **추천 제목**: `무료 심리테스트 700종 · 2,800개 유형 돌파! 내 인생 나침반 & 연인 진심 순간 테스트`
+- **인스타·스레드·커뮤니티 초안**:
+  `🧭 이이심테 무료 심리테스트 700종 · 2,800개 유형 돌파! 인생의 갈림길에서 내가 진짜 따라가는 마음의 나침반과 행복 기준은? 8문항 1분 진단 👉 https://minja-e.github.io/ee-simte/lifecompass.html`
+  `💗 내가 연인에게 진짜 사랑받고 있다고 확신하는 순간은? 디테일 기억 vs 함께 시간 vs 응원 대화 vs 배려 행동 👉 https://minja-e.github.io/ee-simte/heartlanguage.html`
